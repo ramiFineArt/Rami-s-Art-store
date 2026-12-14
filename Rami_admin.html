@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الإدارة الخاصة | Rami Adel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #09090b;
+      color: #f4f4f5;
+      font-family: 'Cairo', sans-serif;
+      padding: 1.5rem 5%;
+    }
+    .container { max-width: 1000px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; margin-bottom: 1.2rem; color: #ef233c; }
+    h2 { font-size: 1.15rem; margin-bottom: 0.8rem; border-right: 4px solid #d90429; padding-right: 0.6rem; }
+    
+    /* شاشة القفل */
+    #lockScreen {
+      max-width: 360px; margin: 5rem auto; background: #141418;
+      border: 1px solid #d90429; border-radius: 12px; padding: 1.5rem; text-align: center;
+    }
+    input, select {
+      width: 100%; padding: 0.55rem 0.75rem; margin-bottom: 0.7rem;
+      background: #0b0b0e; border: 1px solid #2e2e36; border-radius: 7px;
+      color: #fff; font-family: 'Cairo', sans-serif; font-size: 0.9rem;
+    }
+    .btn {
+      background: #d90429; color: #fff; border: none; border-radius: 7px;
+      padding: 0.55rem 1rem; font-family: 'Cairo', sans-serif; font-weight: 700;
+      cursor: pointer; width: 100%; font-size: 0.9rem;
+    }
+    .btn:hover { background: #ef233c; }
+    .btn-sm { width: auto; padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+    .btn-wa { background: #25d366; color: #000; text-decoration: none; display: inline-block; border-radius: 5px; padding: 0.25rem 0.6rem; font-size: 0.78rem; font-weight: 700; }
+
+    /* الكروت والجداول */
+    .card {
+      background: #141418; border: 1px solid #27272a; border-radius: 10px;
+      padding: 1.2rem; margin-bottom: 1.5rem; overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 550px; }
+    th, td { padding: 0.65rem; text-align: right; border-bottom: 1px solid #27272a; }
+    th { color: #a1a1aa; font-weight: 700; }
+    .profit-pos { color: #4ade80; font-weight: 800; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.7rem; }
+    .stat-box { background: #0d0d10; border: 1px solid #27272a; padding: 0.85rem; border-radius: 8px; text-align: center; }
+    .stat-val { font-size: 1.35rem; font-weight: 900; color: #ef233c; }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة القفل -->
+  <div id="lockScreen">
+    <h3 style="margin-bottom: 0.8rem;">منطقة الإدارة الخاصة</h3>
+    <input type="password" id="passInput" placeholder="أدخل رمز الدخول">
+    <button class="btn" onclick="unlock()">دخول</button>
+    <p id="errMsg" style="color: #f87171; font-size: 0.8rem; margin-top: 0.5rem;"></p>
+  </div>
+
+  <!-- محتوى لوحة الإدارة -->
+  <div class="container" id="adminPanel" style="display: none;">
+    <h1>لوحة متابعة المتجر والأرباح — م. رامي عادل</h1>
+
+    <!-- 1. ملخص الأرباح وحاسبة الأوردرات -->
+    <div class="card">
+      <h2>حاسبة ومتتبع الأرباح (Profit Tracker)</h2>
+      <div class="grid-2" style="margin-bottom: 1rem;">
+        <div class="stat-box"><div>إجمالي المبيعات</div><div class="stat-val" id="totalRev">0 ج.م</div></div>
+        <div class="stat-box"><div>إجمالي التكاليف</div><div class="stat-val" id="totalCost" style="color:#a1a1aa;">0 ج.م</div></div>
+        <div class="stat-box"><div>صافي الربح</div><div class="stat-val" id="totalNet" style="color:#4ade80;">0 ج.م</div></div>
+      </div>
+
+      <div class="grid-2">
+        <input type="text" id="ordArt" placeholder="اسم اللوحة / العميل">
+        <input type="text" id="ordSize" placeholder="المقاس (مثلاً 50x70)">
+        <input type="number" id="ordSell" placeholder="سعر البيع للعميل (ج.م)">
+        <input type="number" id="ordPrint" placeholder="تكلفة الطباعة + البرواز">
+        <input type="number" id="ordShip" placeholder="تكلفة الشحن والتغليف">
+        <button class="btn" onclick="addOrder()">+ إضافة أوردر للحساب</button>
+      </div>
+
+      <table style="margin-top: 1rem;">
+        <thead>
+          <tr>
+            <th>اللوحة / العميل</th>
+            <th>المقاس</th>
+            <th>سعر البيع</th>
+            <th>التكلفة الكلية</th>
+            <th>صافي الربح</th>
+            <th>حذف</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTable"></tbody>
+      </table>
+    </div>
+
+    <!-- 2. جدول التسعير الاسترشادي المعتمد -->
+    <div class="card">
+      <h2>هيكل التسعير والهوامش الاسترشادي (مصر)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>المقاس</th>
+            <th>تكلفة طباعة Fine Art + برواز</th>
+            <th>سعر البيع المقترح</th>
+            <th>صافي الربح المتوقع</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>40×50 سم</td>
+            <td>~ 320 – 400 ج.م</td>
+            <td>750 – 850 ج.م</td>
+            <td class="profit-pos">~ 400 – 450 ج.م</td>
+          </tr>
+          <tr>
+            <td>50×70 سم</td>
+            <td>~ 480 – 580 ج.م</td>
+            <td>1,100 – 1,250 ج.م</td>
+            <td class="profit-pos">~ 600 – 670 ج.م</td>
+          </tr>
+          <tr>
+            <td>70×100 سم</td>
+            <td>~ 800 – 950 ج.م</td>
+            <td>1,750 – 1,950 ج.م</td>
+            <td class="profit-pos">~ 900 – 1,000 ج.م</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 3. دليل المطابع ومراكز الطباعة الفنية (القاهرة) -->
+    <div class="card">
+      <h2>دليل المطابع وموردين الإطارات</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>اسم المطبعة / المركز</th>
+            <th>التخصص</th>
+            <th>المنطقة / العنوان</th>
+            <th>التواصل</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Colors Lab (كولورز لاب)</strong></td>
+            <td>طباعة Fine Art & Canvas بجودة معارض</td>
+            <td>مصر الجديدة / المعادي / الدقي</td>
+            <td><a class="btn-wa" href="https://wa.me/201001433100" target="_blank">واتساب 01001433100</a></td>
+          </tr>
+          <tr>
+            <td><strong>Photo Express (فوتو إكسبريس)</strong></td>
+            <td>طباعة فوتوغرافية ومقاسات كبيرة + برواز</td>
+            <td>وسط البلد / مدينة نصر (مكرم عبيد)</td>
+            <td><a class="btn-wa" href="tel:0222723850">0222723850</a></td>
+          </tr>
+          <tr>
+            <td><strong>Arty Gallery & Framing</strong></td>
+            <td>براويز خشب طبيعي + باسبارتو + زجاج</td>
+            <td>الزمالك / مصر الجديدة</td>
+            <td>متاح إضافة رقمك المفضل هنا</td>
+          </tr>
+          <tr>
+            <td><strong>ورشة براويز درب البرابرة / العتبة</strong></td>
+            <td>تصنيع براويز بالجملة بأسعار اقتصادية</td>
+            <td>وسط البلد — شارع درب البرابرة</td>
+            <td>شراء مباشر بالقطعة أو الدستة</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const PASS = "2026"; // رمز الدخول السري
+
+    function unlock() {
+      const val = document.getElementById("passInput").value;
+      if (val === PASS) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+        renderOrders();
+      } else {
+        document.getElementById("errMsg").textContent = "رمز الدخول غير صحيح";
+      }
+    }
+
+    let orders = JSON.parse(localStorage.getItem("rami_art_orders") || "[]");
+
+    function addOrder() {
+      const art = document.getElementById("ordArt").value.trim();
+      const size = document.getElementById("ordSize").value.trim() || "-";
+      const sell = Number(document.getElementById("ordSell").value) || 0;
+      const printCost = Number(document.getElementById("ordPrint").value) || 0;
+      const shipCost = Number(document.getElementById("ordShip").value) || 0;
+      if (!art || !sell) return;
+
+      orders.push({ art, size, sell, cost: printCost + shipCost });
+      localStorage.setItem("rami_art_orders", JSON.stringify(orders));
+      document.getElementById("ordArt").value = "";
+      document.getElementById("ordSell").value = "";
+      document.getElementById("ordPrint").value = "";
+      document.getElementById("ordShip").value = "";
+      renderOrders();
+    }
+
+    function deleteOrder(idx) {
+      orders.splice(idx, 1);
+      localStorage.setItem("rami_art_orders", JSON.stringify(orders));
+      renderOrders();
+    }
+
+    function renderOrders() {
+      const tbody = document.getElementById("ordersTable");
+      tbody.innerHTML = "";
+      let rev = 0, cost = 0;
+
+      orders.forEach((o, i) => {
+        rev += o.sell;
+        cost += o.cost;
+        const profit = o.sell - o.cost;
+        tbody.innerHTML += `
+          <tr>
+            <td>${o.art}</td>
+            <td>${o.size}</td>
+            <td>${o.sell} ج.م</td>
+            <td>${o.cost} ج.م</td>
+            <td class="profit-pos">${profit} ج.م</td>
+            <td><button class="btn btn-sm" onclick="deleteOrder(${i})">×</button></td>
+          </tr>
+        `;
+      });
+
+      document.getElementById("totalRev").textContent = rev + " ج.م";
+      document.getElementById("totalCost").textContent = cost + " ج.م";
+      document.getElementById("totalNet").textContent = (rev - cost) + " ج.م";
+    }
+  </script>
+</body>
+</html>

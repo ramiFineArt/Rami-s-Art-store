@@ -1,4 +1,64 @@
-<!-- قسم نموذج طلب اللوحات مع إشعار فوري -->
+<!-- 1. واجهة الأسود والأحمر: أفضل 4 صور + جملة Catchy -->
+<section id="red-black-hero" style="background: radial-gradient(circle at top center, rgba(217, 4, 41, 0.16), #09090b 65%); color: #f4f4f5; padding: 3rem 5%; border-bottom: 1px solid #27272a; font-family: 'Cairo', sans-serif; text-align: center;" dir="rtl">
+  <span style="display: inline-block; background: rgba(217, 4, 41, 0.16); color: #ef233c; border: 1px solid #d90429; padding: 0.25rem 0.9rem; border-radius: 50px; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.8rem;">
+    LIMITED EDITION FINE ART PRINTS
+  </span>
+
+  <h1 style="font-size: clamp(1.7rem, 3.8vw, 2.5rem); font-weight: 900; margin-bottom: 1.8rem;">
+    مختارات <span style="color: #ef233c;">المعرض</span> الحصرية
+  </h1>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.3rem; max-width: 1150px; margin: 0 auto 2rem;">
+    <!-- عدّل مسارات الصور src لتطابق ملفات صورك في المستودع -->
+    <div style="background: #141418; border: 1px solid #27272a; border-radius: 12px; overflow: hidden; text-align: right;">
+      <img src="images/sunset.jpg" alt="Fiery Sunset" style="width: 100%; height: 220px; object-fit: cover; display: block;">
+      <div style="padding: 0.9rem;">
+        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem;">غروب الأفق الناري</h3>
+        <p style="font-size: 0.82rem; color: #a1a1aa; margin-bottom: 0.7rem;">ألوان غروب درامية بلمسة فنية</p>
+        <a href="#order-form-section" onclick="selectArtwork('غروب الأفق الناري')" style="display: block; text-align: center; background: #d90429; color: #fff; text-decoration: none; padding: 0.5rem; border-radius: 6px; font-weight: 700; font-size: 0.88rem;">اطلب اللوحة</a>
+      </div>
+    </div>
+
+    <div style="background: #141418; border: 1px solid #27272a; border-radius: 12px; overflow: hidden; text-align: right;">
+      <img src="images/felucca.jpg" alt="Monochrome Sailboat" style="width: 100%; height: 220px; object-fit: cover; display: block;">
+      <div style="padding: 0.9rem;">
+        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem;">شراع الفلوكة — أبيض وأسود</h3>
+        <p style="font-size: 0.82rem; color: #a1a1aa; margin-bottom: 0.7rem;">تكوين هادئ بطابع كلاسيكي</p>
+        <a href="#order-form-section" onclick="selectArtwork('شراع الفلوكة — أبيض وأسود')" style="display: block; text-align: center; background: #d90429; color: #fff; text-decoration: none; padding: 0.5rem; border-radius: 6px; font-weight: 700; font-size: 0.88rem;">اطلب اللوحة</a>
+      </div>
+    </div>
+
+    <div style="background: #141418; border: 1px solid #27272a; border-radius: 12px; overflow: hidden; text-align: right;">
+      <img src="images/mosque.jpg" alt="Night Mosque Architecture" style="width: 100%; height: 220px; object-fit: cover; display: block;">
+      <div style="padding: 0.9rem;">
+        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem;">العمارة الإسلامية ليلاً</h3>
+        <p style="font-size: 0.82rem; color: #a1a1aa; margin-bottom: 0.7rem;">قباب ومآذن بإضاءة ليلية مميزة</p>
+        <a href="#order-form-section" onclick="selectArtwork('العمارة الإسلامية ليلاً')" style="display: block; text-align: center; background: #d90429; color: #fff; text-decoration: none; padding: 0.5rem; border-radius: 6px; font-weight: 700; font-size: 0.88rem;">اطلب اللوحة</a>
+      </div>
+    </div>
+
+    <div style="background: #141418; border: 1px solid #27272a; border-radius: 12px; overflow: hidden; text-align: right;">
+      <img src="images/stone.jpg" alt="Carved Stone Wall" style="width: 100%; height: 220px; object-fit: cover; display: block;">
+      <div style="padding: 0.9rem;">
+        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem;">الجدار الحجري المنقوش</h3>
+        <p style="font-size: 0.82rem; color: #a1a1aa; margin-bottom: 0.7rem;">نقوش وتفاصيل حجرية غنية</p>
+        <a href="#order-form-section" onclick="selectArtwork('الجدار الحجري المنقوش')" style="display: block; text-align: center; background: #d90429; color: #fff; text-decoration: none; padding: 0.5rem; border-radius: 6px; font-weight: 700; font-size: 0.88rem;">اطلب اللوحة</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- الجملة الـ Catchy تحت الـ 4 صور -->
+  <div style="max-width: 780px; margin: 0 auto; padding: 1.3rem 1.6rem; background: #121216; border-right: 4px solid #d90429; border-left: 4px solid #d90429; border-radius: 8px;">
+    <div style="font-size: clamp(1.1rem, 2.4vw, 1.45rem); font-weight: 800; color: #ffffff; margin-bottom: 0.35rem;">
+      "لقطات تحبس اللحظة.. وتحوّل جدرانك إلى قصة لا تُنسى."
+    </div>
+    <div style="font-style: italic; font-size: 1rem; color: #ef233c;">
+      "Captured Moments. Timeless Walls. Own a Piece of the Story."
+    </div>
+  </div>
+</section>
+
+<!-- 2. قسم نموذج طلب اللوحات مع إشعار فوري -->
 <section id="order-form-section" style="max-width: 650px; margin: 2rem auto; padding: 1.5rem; background: #141418; color: #f4f4f5; border: 1px solid #2b2b33; border-radius: 12px; font-family: 'Cairo', sans-serif;" dir="rtl">
   <h2 style="margin-bottom: 0.5rem; font-size: 1.4rem;">طلب لوحة فنية</h2>
   <p style="margin-bottom: 1.2rem; color: #a1a1aa; font-size: 0.95rem;">اختر اللوحة والمقاس وبياناتك، وهيوصلك إشعار فوري بالطلب.</p>
@@ -51,7 +111,37 @@
   </form>
 </section>
 
+<!-- 3. فرض الثيم الأسود والأحمر على بقية عناصر الصفحة -->
+<style id="red-black-theme-override">
+  :root {
+    --gold: #d90429 !important;
+    --accent: #d90429 !important;
+    --primary: #d90429 !important;
+  }
+
+  body {
+    background-color: #09090b !important;
+    color: #f4f4f5 !important;
+  }
+
+  .card, .artwork-card, .product-card, .panel, .box, section {
+    border-color: #27272a !important;
+  }
+
+  .card:hover, .artwork-card:hover, .product-card:hover {
+    border-color: #d90429 !important;
+    box-shadow: 0 10px 28px rgba(217, 4, 41, 0.25) !important;
+  }
+</style>
+
 <script>
+  function selectArtwork(title) {
+    const input = document.getElementById("artwork_title");
+    if (input) {
+      input.value = title;
+    }
+  }
+
   const orderForm = document.getElementById("artworkOrderForm");
   const statusText = document.getElementById("formStatus");
 

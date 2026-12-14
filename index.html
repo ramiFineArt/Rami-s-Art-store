@@ -1,185 +1,381 @@
-<!-- 1. واجهة الأسود والأحمر: أفضل 4 صور + جملة Catchy -->
-<section id="red-black-hero" style="background: radial-gradient(circle at top center, rgba(217, 4, 41, 0.16), #09090b 65%); color: #f4f4f5; padding: 3rem 5%; border-bottom: 1px solid #27272a; font-family: 'Cairo', sans-serif; text-align: center;" dir="rtl">
-  <span style="display: inline-block; background: rgba(217, 4, 41, 0.16); color: #ef233c; border: 1px solid #d90429; padding: 0.25rem 0.9rem; border-radius: 50px; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.8rem;">
-    LIMITED EDITION FINE ART PRINTS
-  </span>
-
-  <h1 style="font-size: clamp(1.7rem, 3.8vw, 2.5rem); font-weight: 900; margin-bottom: 1.8rem;">
-    مختارات <span style="color: #ef233c;">المعرض</span> الحصرية
-  </h1>
-
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.3rem; max-width: 1150px; margin: 0 auto 2rem;">
-    <!-- عدّل مسارات الصور src لتطابق ملفات صورك في المستودع -->
-    <div style="background: #141418; border: 1px solid #27272a; border-radius: 12px; overflow: hidden; text-align: right;">
-      <img src="images/sunset.jpg" alt="Fiery Sunset" style="width: 100%; height: 220px; object-fit: cover; display: block;">
-      <div style="padding: 0.9rem;">
-        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem;">غروب الأفق الناري</h3>
-        <p style="font-size: 0.82rem; color: #a1a1aa; margin-bottom: 0.7rem;">ألوان غروب درامية بلمسة فنية</p>
-        <a href="#order-form-section" onclick="selectArtwork('غروب الأفق الناري')" style="display: block; text-align: center; background: #d90429; color: #fff; text-decoration: none; padding: 0.5rem; border-radius: 6px; font-weight: 700; font-size: 0.88rem;">اطلب اللوحة</a>
-      </div>
-    </div>
-
-    <div style="background: #141418; border: 1px solid #27272a; border-radius: 12px; overflow: hidden; text-align: right;">
-      <img src="images/felucca.jpg" alt="Monochrome Sailboat" style="width: 100%; height: 220px; object-fit: cover; display: block;">
-      <div style="padding: 0.9rem;">
-        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem;">شراع الفلوكة — أبيض وأسود</h3>
-        <p style="font-size: 0.82rem; color: #a1a1aa; margin-bottom: 0.7rem;">تكوين هادئ بطابع كلاسيكي</p>
-        <a href="#order-form-section" onclick="selectArtwork('شراع الفلوكة — أبيض وأسود')" style="display: block; text-align: center; background: #d90429; color: #fff; text-decoration: none; padding: 0.5rem; border-radius: 6px; font-weight: 700; font-size: 0.88rem;">اطلب اللوحة</a>
-      </div>
-    </div>
-
-    <div style="background: #141418; border: 1px solid #27272a; border-radius: 12px; overflow: hidden; text-align: right;">
-      <img src="images/mosque.jpg" alt="Night Mosque Architecture" style="width: 100%; height: 220px; object-fit: cover; display: block;">
-      <div style="padding: 0.9rem;">
-        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem;">العمارة الإسلامية ليلاً</h3>
-        <p style="font-size: 0.82rem; color: #a1a1aa; margin-bottom: 0.7rem;">قباب ومآذن بإضاءة ليلية مميزة</p>
-        <a href="#order-form-section" onclick="selectArtwork('العمارة الإسلامية ليلاً')" style="display: block; text-align: center; background: #d90429; color: #fff; text-decoration: none; padding: 0.5rem; border-radius: 6px; font-weight: 700; font-size: 0.88rem;">اطلب اللوحة</a>
-      </div>
-    </div>
-
-    <div style="background: #141418; border: 1px solid #27272a; border-radius: 12px; overflow: hidden; text-align: right;">
-      <img src="images/stone.jpg" alt="Carved Stone Wall" style="width: 100%; height: 220px; object-fit: cover; display: block;">
-      <div style="padding: 0.9rem;">
-        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem;">الجدار الحجري المنقوش</h3>
-        <p style="font-size: 0.82rem; color: #a1a1aa; margin-bottom: 0.7rem;">نقوش وتفاصيل حجرية غنية</p>
-        <a href="#order-form-section" onclick="selectArtwork('الجدار الحجري المنقوش')" style="display: block; text-align: center; background: #d90429; color: #fff; text-decoration: none; padding: 0.5rem; border-radius: 6px; font-weight: 700; font-size: 0.88rem;">اطلب اللوحة</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- الجملة الـ Catchy تحت الـ 4 صور -->
-  <div style="max-width: 780px; margin: 0 auto; padding: 1.3rem 1.6rem; background: #121216; border-right: 4px solid #d90429; border-left: 4px solid #d90429; border-radius: 8px;">
-    <div style="font-size: clamp(1.1rem, 2.4vw, 1.45rem); font-weight: 800; color: #ffffff; margin-bottom: 0.35rem;">
-      "لقطات تحبس اللحظة.. وتحوّل جدرانك إلى قصة لا تُنسى."
-    </div>
-    <div style="font-style: italic; font-size: 1rem; color: #ef233c;">
-      "Captured Moments. Timeless Walls. Own a Piece of the Story."
-    </div>
-  </div>
-</section>
-
-<!-- 2. قسم نموذج طلب اللوحات مع إشعار فوري -->
-<section id="order-form-section" style="max-width: 650px; margin: 2rem auto; padding: 1.5rem; background: #141418; color: #f4f4f5; border: 1px solid #2b2b33; border-radius: 12px; font-family: 'Cairo', sans-serif;" dir="rtl">
-  <h2 style="margin-bottom: 0.5rem; font-size: 1.4rem;">طلب لوحة فنية</h2>
-  <p style="margin-bottom: 1.2rem; color: #a1a1aa; font-size: 0.95rem;">اختر اللوحة والمقاس وبياناتك، وهيوصلك إشعار فوري بالطلب.</p>
-
-  <form id="artworkOrderForm" action="https://api.web3forms.com/submit" method="POST">
-    <input type="hidden" name="access_key" value="3b84b2c9-b9b7-4997">
-    <input type="hidden" name="subject" value="طلب جديد من متجر رامي عادل للطباعة الفنية">
-    <input type="hidden" name="from_name" value="Rami Art Store">
-
-    <div style="margin-bottom: 1rem;">
-      <label style="display: block; margin-bottom: 0.4rem; font-weight: 700;">الاسم بالكامل</label>
-      <input type="text" name="customer_name" required placeholder="اكتب اسمك" style="width: 100%; padding: 0.7rem; border-radius: 8px; border: 1px solid #333; background: #0d0d10; color: #fff;">
-    </div>
-
-    <div style="margin-bottom: 1rem;">
-      <label style="display: block; margin-bottom: 0.4rem; font-weight: 700;">رقم الموبايل / واتساب</label>
-      <input type="tel" name="customer_phone" required placeholder="مثال: 010xxxxxxxx أو +966..." style="width: 100%; padding: 0.7rem; border-radius: 8px; border: 1px solid #333; background: #0d0d10; color: #fff;">
-    </div>
-
-    <div style="margin-bottom: 1rem;">
-      <label style="display: block; margin-bottom: 0.4rem; font-weight: 700;">البلد / المدينة</label>
-      <input type="text" name="customer_location" required placeholder="مثال: القاهرة - مدينة نصر / الرياض / دبي" style="width: 100%; padding: 0.7rem; border-radius: 8px; border: 1px solid #333; background: #0d0d10; color: #fff;">
-    </div>
-
-    <div style="margin-bottom: 1rem;">
-      <label style="display: block; margin-bottom: 0.4rem; font-weight: 700;">اسم أو رقم اللوحة</label>
-      <input type="text" id="artwork_title" name="artwork_title" required placeholder="مثال: الغروب الناري / شراع الفلوكة" style="width: 100%; padding: 0.7rem; border-radius: 8px; border: 1px solid #333; background: #0d0d10; color: #fff;">
-    </div>
-
-    <div style="margin-bottom: 1.2rem;">
-      <label style="display: block; margin-bottom: 0.4rem; font-weight: 700;">المقاس / الخامة المطلوبة</label>
-      <select name="size_option" style="width: 100%; padding: 0.7rem; border-radius: 8px; border: 1px solid #333; background: #0d0d10; color: #fff;">
-        <option value="40x50 cm Framed Print (MDF)">40x50 cm — Framed Print (MDF)</option>
-        <option value="50x70 cm Framed Print">50x70 cm — Framed Print</option>
-        <option value="70x100 cm Framed Print">70x100 cm — Framed Print</option>
-        <option value="Custom Size">مقاس آخر / استفسار</option>
-      </select>
-    </div>
-
-    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-      <button type="submit" style="flex: 1; min-width: 180px; padding: 0.8rem 1rem; border: none; border-radius: 8px; background: #e11d48; color: #fff; font-weight: 700; cursor: pointer;">
-        إرسال الطلب (إشعار فوري)
-      </button>
-      <button type="button" onclick="sendOrderToWhatsApp()" style="flex: 1; min-width: 180px; padding: 0.8rem 1rem; border: 1px solid #25d366; border-radius: 8px; background: transparent; color: #25d366; font-weight: 700; cursor: pointer;">
-        إرسال عبر واتساب
-      </button>
-    </div>
-
-    <p id="formStatus" style="margin-top: 0.9rem; font-size: 0.9rem;"></p>
-  </form>
-</section>
-
-<!-- 3. فرض الثيم الأسود والأحمر على بقية عناصر الصفحة -->
-<style id="red-black-theme-override">
-  :root {
-    --gold: #d90429 !important;
-    --accent: #d90429 !important;
-    --primary: #d90429 !important;
-  }
-
-  body {
-    background-color: #09090b !important;
-    color: #f4f4f5 !important;
-  }
-
-  .card, .artwork-card, .product-card, .panel, .box, section {
-    border-color: #27272a !important;
-  }
-
-  .card:hover, .artwork-card:hover, .product-card:hover {
-    border-color: #d90429 !important;
-    box-shadow: 0 10px 28px rgba(217, 4, 41, 0.25) !important;
-  }
-</style>
-
-<script>
-  function selectArtwork(title) {
-    const input = document.getElementById("artwork_title");
-    if (input) {
-      input.value = title;
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rami Adel Art | Fine Art Photography</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #09090b;
+      color: #f4f4f5;
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.6;
     }
-  }
+    .container { max-width: 1160px; margin: 0 auto; padding: 2.2rem 5%; }
 
-  const orderForm = document.getElementById("artworkOrderForm");
-  const statusText = document.getElementById("formStatus");
+    /* Hero Top 4 */
+    .hero {
+      background: radial-gradient(circle at top center, rgba(217, 4, 41, 0.18), #09090b 65%);
+      border-bottom: 1px solid #27272a;
+      text-align: center;
+      padding-bottom: 2.4rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(217, 4, 41, 0.16);
+      color: #ef433c;
+      border: 1px solid #d90429;
+      padding: 0.2rem 0.85rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+    h1 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 900; margin-bottom: 1.5rem; }
+    h1 span { color: #ef233c; }
 
-  orderForm.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    statusText.textContent = "جاري إرسال الطلب...";
-    const formData = new FormData(orderForm);
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 1.6rem;
+    }
+    .card {
+      background: #141418;
+      border: 1px solid #27272a;
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: right;
+      transition: 0.25s;
+    }
+    .card:hover { border-color: #d90429; transform: translateY(-4px); }
+    .card img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      background: #1c1c22;
+      display: block;
+    }
+    .card-body { padding: 0.85rem; }
+    .card-title { font-size: 0.96rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .card-sub { font-size: 0.8rem; color: #a1a1aa; margin-bottom: 0.65rem; }
 
-    try {
-      const response = await fetch(orderForm.action, {
-        method: "POST",
-        body: formData
-      });
-      const result = await response.json();
-      if (result.success) {
-        statusText.style.color = "#4ade80";
-        statusText.textContent = "تم إرسال طلبك بنجاح! سنتواصل معك في أقرب وقت.";
-        orderForm.reset();
-      } else {
+    .btn-red {
+      width: 100%;
+      background: #d90429;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 0.8rem;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-red:hover { background: #ef233c; }
+
+    .tagline {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 1rem 1.4rem;
+      background: #121216;
+      border-right: 4px solid #d90429;
+      border-left: 4px solid #d90429;
+      border-radius: 8px;
+    }
+    .tagline-ar { font-size: clamp(1.05rem, 2.2vw, 1.3rem); font-weight: 800; }
+    .tagline-en { font-size: 0.92rem; color: #ef233c; font-style: italic; }
+
+    /* Full 18 Gallery */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+    .section-head h2 { font-size: 1.35rem; font-weight: 800; }
+    .section-head h2 span { color: #ef233c; }
+
+    .grid-18 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.9rem;
+    }
+    .mini-card {
+      background: #141418;
+      border: 1px solid #27272a;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .mini-card img {
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      background: #1c1c22;
+      display: block;
+    }
+    .mini-body { padding: 0.65rem; }
+    .mini-title { font-size: 0.84rem; font-weight: 700; margin-bottom: 0.45rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Compact Modal Form */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 450px;
+      background: #141418;
+      border: 1px solid #d90429;
+      border-radius: 12px;
+      padding: 1.3rem;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .close-btn {
+      position: absolute;
+      top: 0.8rem;
+      left: 0.9rem;
+      background: transparent;
+      border: none;
+      color: #a1a1aa;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+    .field { margin-bottom: 0.75rem; }
+    .field label { display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .field input, .field select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: 7px;
+      border: 1px solid #2e2e36;
+      background: #0b0b0e;
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+    }
+    .modal-actions { display: flex; gap: 0.5rem; margin-top: 0.8rem; }
+    .btn-wa {
+      flex: 1;
+      background: transparent;
+      color: #25d366;
+      border: 1px solid #25d366;
+      border-radius: 6px;
+      padding: 0.5rem;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- واجهة أفضل 4 صور + الجملة الكاتشي -->
+  <section class="hero">
+    <div class="container" style="padding-bottom: 0;">
+      <span class="badge">RAMI ADEL ART • FINE ART PRINTS</span>
+      <h1>مختارات <span>المعرض</span> المميزة</h1>
+
+      <div class="grid-4">
+        <div class="card">
+          <img src="baron_palace.jpg" alt="Baron Palace">
+          <div class="card-body">
+            <div class="card-title">قصر البارون</div>
+            <div class="card-sub">طباعة فاين آرت عالية الدقة</div>
+            <button class="btn-red" onclick="openOrderModal('قصر البارون (baron_palace.jpg)')">اطلب اللوحة</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="felucca_drama.jpg" alt="Felucca Drama">
+          <div class="card-body">
+            <div class="card-title">فلوكة النيل</div>
+            <div class="card-sub">إضاءة وتكوين درامي</div>
+            <button class="btn-red" onclick="openOrderModal('فلوكة النيل (felucca_drama.jpg)')">اطلب اللوحة</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="islamic_dome.jpg" alt="Islamic Dome">
+          <div class="card-body">
+            <div class="card-title">قبة معمارية</div>
+            <div class="card-sub">تفاصيل معمارية فاخرة</div>
+            <button class="btn-red" onclick="openOrderModal('قبة معمارية (islamic_dome.jpg)')">اطلب اللوحة</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="citadel_bw.jpg" alt="Citadel Black & White">
+          <div class="card-body">
+            <div class="card-title">القلعة — أبيض وأسود</div>
+            <div class="card-sub">طابع مينيمال كلاسيكي</div>
+            <button class="btn-red" onclick="openOrderModal('القلعة — أبيض وأسود (citadel_bw.jpg)')">اطلب اللوحة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tagline">
+        <div class="tagline-ar">"لقطات تحبس اللحظة.. وتحوّل جدرانك إلى قصة لا تُنسى."</div>
+        <div class="tagline-en">"Captured Moments. Timeless Walls. Own a Piece of the Story."</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- باقي المجموعة (18 لوحة) -->
+  <section class="container" id="gallery-18">
+    <div class="section-head">
+      <h2>مجموعة اللوحات (<span>18</span> عمل فني)</h2>
+      <button class="btn-red" style="width: auto;" onclick="openOrderModal('طلب / استفسار عام')">نموذج الطلب</button>
+    </div>
+    <div class="grid-18" id="galleryGrid"></div>
+  </section>
+
+  <!-- نافذة الفورم المنبثقة -->
+  <div class="modal-backdrop" id="orderModal" onclick="backdropClose(event)">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeOrderModal()">×</button>
+      <h3 style="font-size: 1.15rem; margin-bottom: 0.25rem;">تأكيد طلب اللوحة</h3>
+      <p style="font-size: 0.82rem; color: #a1a1aa; margin-bottom: 0.9rem;">هيوصلك إشعار فوري بالطلب على إيميلك.</p>
+
+      <form id="artworkOrderForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="3b84b2c9-b9b7-4997">
+        <input type="hidden" name="subject" value="طلب جديد من متجر رامي عادل">
+        <input type="hidden" name="from_name" value="Rami Adel Art Store">
+
+        <div class="field">
+          <label>الاسم</label>
+          <input type="text" name="customer_name" required placeholder="اسم العميل">
+        </div>
+
+        <div class="field">
+          <label>رقم الموبايل / واتساب</label>
+          <input type="tel" name="customer_phone" required placeholder="010xxxxxxxx / +966...">
+        </div>
+
+        <div class="field">
+          <label>المدينة / الدولة</label>
+          <input type="text" name="customer_location" required placeholder="القاهرة / الرياض / دبي">
+        </div>
+
+        <div class="field">
+          <label>اللوحة</label>
+          <input type="text" id="artwork_title" name="artwork_title" required>
+        </div>
+
+        <div class="field">
+          <label>المقاس</label>
+          <select name="size_option">
+            <option value="40x50 cm Framed Print">40x50 cm Framed Print</option>
+            <option value="50x70 cm Framed Print">50x70 cm Framed Print</option>
+            <option value="70x100 cm Framed Print">70x100 cm Framed Print</option>
+            <option value="Custom Size">مقاس آخر</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-red" style="flex: 1;">إرسال إشعار فوري</button>
+          <button type="button" class="btn-wa" onclick="sendOrderToWhatsApp()">واتساب</button>
+        </div>
+
+        <p id="formStatus" style="margin-top: 0.65rem; font-size: 0.83rem;"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const artworks = [
+      { file: "alex_library.jpg", name: "مكتبة الإسكندرية" },
+      { file: "baron_palace.jpg", name: "قصر البارون" },
+      { file: "blue_smoke.jpg", name: "دخان أزرق" },
+      { file: "boat_house_bw.jpg", name: "مركب ومنزل — أبيض وأسود" },
+      { file: "cairo_tower.jpg", name: "برج القاهرة" },
+      { file: "citadel_bw.jpg", name: "القلعة — أبيض وأسود" },
+      { file: "citadel_color.jpg", name: "القلعة — ألوان" },
+      { file: "felucca_drama.jpg", name: "فلوكة النيل" },
+      { file: "felucca_sunset.jpg", name: "فلوكة عند الغروب" },
+      { file: "flying_pigeons.jpg", name: "حمام طائر" },
+      { file: "islamic_dome.jpg", name: "قبة معمارية" },
+      { file: "madinah_dusk.jpg", name: "المدينة المنورة — غسق" },
+      { file: "makkah_tawaf.jpg", name: "مكة المكرمة" },
+      { file: "mosque_scaffolding.jpg", name: "مسجد وتفاصيل" },
+      { file: "nile_palms.jpg", name: "النيل والنخيل" },
+      { file: "soaring_bird.jpg", name: "طائر محلق" },
+      { file: "tower_crane.jpg", name: "رافعة أفق" },
+      { file: "urban_sunset.jpg", name: "غروب حضري" }
+    ];
+
+    const galleryGrid = document.getElementById("galleryGrid");
+    artworks.forEach((art) => {
+      const card = document.createElement("div");
+      card.className = "mini-card";
+      card.innerHTML = `
+        <img src="${art.file}" alt="${art.name}">
+        <div class="mini-body">
+          <div class="mini-title">${art.name}</div>
+          <button class="btn-red" onclick="openOrderModal('${art.name}')">اطلب</button>
+        </div>
+      `;
+      galleryGrid.appendChild(card);
+    });
+
+    const modal = document.getElementById("orderModal");
+    const artworkInput = document.getElementById("artwork_title");
+
+    function openOrderModal(title) {
+      artworkInput.value = title;
+      modal.classList.add("active");
+    }
+
+    function closeOrderModal() {
+      modal.classList.remove("active");
+    }
+
+    function backdropClose(e) {
+      if (e.target === modal) closeOrderModal();
+    }
+
+    const orderForm = document.getElementById("artworkOrderForm");
+    const statusText = document.getElementById("formStatus");
+
+    orderForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      statusText.style.color = "#f4f4f5";
+      statusText.textContent = "جاري الإرسال...";
+      try {
+        const res = await fetch(orderForm.action, { method: "POST", body: new FormData(orderForm) });
+        const data = await res.json();
+        if (data.success) {
+          statusText.style.color = "#4ade80";
+          statusText.textContent = "تم إرسال الطلب بنجاح!";
+          orderForm.reset();
+        } else {
+          statusText.style.color = "#f87171";
+          statusText.textContent = "تعذر الإرسال، جرّب واتساب.";
+        }
+      } catch {
         statusText.style.color = "#f87171";
-        statusText.textContent = "تعذر إرسال الطلب، جرّب الإرسال عبر واتساب.";
+        statusText.textContent = "خطأ في الاتصال، جرّب واتساب.";
       }
-    } catch (error) {
-      statusText.style.color = "#f87171";
-      statusText.textContent = "حدث خطأ في الاتصال، جرّب الإرسال عبر واتساب.";
+    });
+
+    function sendOrderToWhatsApp() {
+      const d = new FormData(orderForm);
+      const msg = `طلب جديد:\nالاسم: ${d.get("customer_name") || "-"}\nالموبايل: ${d.get("customer_phone") || "-"}\nالعنوان: ${d.get("customer_location") || "-"}\nاللوحة: ${d.get("artwork_title") || "-"}\nالمقاس: ${d.get("size_option") || "-"}`;
+      window.open(`https://wa.me/201066448572?text=${encodeURIComponent(msg)}`, "_blank");
     }
-  });
-
-  function sendOrderToWhatsApp() {
-    const data = new FormData(orderForm);
-    const name = data.get("customer_name") || "-";
-    const phone = data.get("customer_phone") || "-";
-    const location = data.get("customer_location") || "-";
-    const artwork = data.get("artwork_title") || "-";
-    const size = data.get("size_option") || "-";
-
-    const text = `طلب جديد من المتجر:\n- الاسم: ${name}\n- الموبايل: ${phone}\n- العنوان: ${location}\n- اللوحة: ${artwork}\n- المقاس: ${size}`;
-    const whatsappUrl = `https://wa.me/201066448572?text=${encodeURIComponent(text)}`;
-    window.open(whatsappUrl, "_blank");
-  }
-</script>
+  </script>
+</body>
+</html>

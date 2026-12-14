@@ -25,7 +25,7 @@
     .badge {
       display: inline-block;
       background: rgba(217, 4, 41, 0.16);
-      color: #ef433c;
+      color: #ef233c;
       border: 1px solid #d90429;
       padding: 0.2rem 0.85rem;
       border-radius: 50px;
@@ -135,48 +135,47 @@
     .modal-backdrop.active { display: flex; }
     .modal-box {
       width: 100%;
-      max-width: 450px;
+      max-width: 370px;
       background: #141418;
       border: 1px solid #d90429;
-      border-radius: 12px;
-      padding: 1.3rem;
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
       position: relative;
       max-height: 92vh;
       overflow-y: auto;
     }
     .close-btn {
       position: absolute;
-      top: 0.8rem;
-      left: 0.9rem;
+      top: 0.55rem;
+      left: 0.7rem;
       background: transparent;
       border: none;
       color: #a1a1aa;
-      font-size: 1.3rem;
+      font-size: 1.15rem;
       cursor: pointer;
     }
-    .field { margin-bottom: 0.75rem; }
-    .field label { display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .field { margin-bottom: 0.5rem; }
     .field input, .field select {
       width: 100%;
-      padding: 0.55rem 0.7rem;
-      border-radius: 7px;
+      padding: 0.42rem 0.6rem;
+      border-radius: 6px;
       border: 1px solid #2e2e36;
       background: #0b0b0e;
       color: #fff;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
     }
-    .modal-actions { display: flex; gap: 0.5rem; margin-top: 0.8rem; }
+    .modal-actions { display: flex; gap: 0.4rem; margin-top: 0.55rem; }
     .btn-wa {
       flex: 1;
       background: transparent;
       color: #25d366;
       border: 1px solid #25d366;
       border-radius: 6px;
-      padding: 0.5rem;
+      padding: 0.45rem 0.5rem;
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       cursor: pointer;
     }
   </style>
@@ -243,54 +242,42 @@
     <div class="grid-18" id="galleryGrid"></div>
   </section>
 
-  <!-- نافذة الفورم المنبثقة -->
+  <!-- نافذة الفورم المصغّرة -->
   <div class="modal-backdrop" id="orderModal" onclick="backdropClose(event)">
     <div class="modal-box">
       <button class="close-btn" onclick="closeOrderModal()">×</button>
-      <h3 style="font-size: 1.15rem; margin-bottom: 0.25rem;">تأكيد طلب اللوحة</h3>
-      <p style="font-size: 0.82rem; color: #a1a1aa; margin-bottom: 0.9rem;">هيوصلك إشعار فوري بالطلب على إيميلك.</p>
+      <h3 style="font-size: 1rem; margin-bottom: 0.15rem;">طلب سريع</h3>
+      <p id="selectedArtLabel" style="font-size: 0.76rem; color: #ef233c; margin-bottom: 0.65rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></p>
 
       <form id="artworkOrderForm" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="3b84b2c9-b9b7-4997">
         <input type="hidden" name="subject" value="طلب جديد من متجر رامي عادل">
         <input type="hidden" name="from_name" value="Rami Adel Art Store">
+        <input type="hidden" id="artwork_title" name="artwork_title">
 
         <div class="field">
-          <label>الاسم</label>
-          <input type="text" name="customer_name" required placeholder="اسم العميل">
+          <input type="text" name="customer_name" required placeholder="الاسم">
         </div>
 
         <div class="field">
-          <label>رقم الموبايل / واتساب</label>
-          <input type="tel" name="customer_phone" required placeholder="010xxxxxxxx / +966...">
+          <input type="tel" name="customer_phone" required placeholder="رقم الموبايل / واتساب">
         </div>
 
-        <div class="field">
-          <label>المدينة / الدولة</label>
-          <input type="text" name="customer_location" required placeholder="القاهرة / الرياض / دبي">
-        </div>
-
-        <div class="field">
-          <label>اللوحة</label>
-          <input type="text" id="artwork_title" name="artwork_title" required>
-        </div>
-
-        <div class="field">
-          <label>المقاس</label>
+        <div class="field" style="margin-bottom: 0.55rem;">
           <select name="size_option">
-            <option value="40x50 cm Framed Print">40x50 cm Framed Print</option>
-            <option value="50x70 cm Framed Print">50x70 cm Framed Print</option>
-            <option value="70x100 cm Framed Print">70x100 cm Framed Print</option>
+            <option value="40x50 cm Framed Print">40×50 سم — Framed</option>
+            <option value="50x70 cm Framed Print">50×70 سم — Framed</option>
+            <option value="70x100 cm Framed Print">70×100 سم — Framed</option>
             <option value="Custom Size">مقاس آخر</option>
           </select>
         </div>
 
         <div class="modal-actions">
-          <button type="submit" class="btn-red" style="flex: 1;">إرسال إشعار فوري</button>
+          <button type="submit" class="btn-red" style="flex: 1.3; padding: 0.45rem 0.5rem; font-size: 0.78rem;">إرسال</button>
           <button type="button" class="btn-wa" onclick="sendOrderToWhatsApp()">واتساب</button>
         </div>
 
-        <p id="formStatus" style="margin-top: 0.65rem; font-size: 0.83rem;"></p>
+        <p id="formStatus" style="margin-top: 0.45rem; font-size: 0.76rem;"></p>
       </form>
     </div>
   </div>
@@ -333,9 +320,11 @@
 
     const modal = document.getElementById("orderModal");
     const artworkInput = document.getElementById("artwork_title");
+    const selectedArtLabel = document.getElementById("selectedArtLabel");
 
     function openOrderModal(title) {
       artworkInput.value = title;
+      selectedArtLabel.textContent = "اللوحة: " + title;
       modal.classList.add("active");
     }
 
@@ -373,7 +362,7 @@
 
     function sendOrderToWhatsApp() {
       const d = new FormData(orderForm);
-      const msg = `طلب جديد:\nالاسم: ${d.get("customer_name") || "-"}\nالموبايل: ${d.get("customer_phone") || "-"}\nالعنوان: ${d.get("customer_location") || "-"}\nاللوحة: ${d.get("artwork_title") || "-"}\nالمقاس: ${d.get("size_option") || "-"}`;
+      const msg = `طلب جديد:\nالاسم: ${d.get("customer_name") || "-"}\nالموبايل: ${d.get("customer_phone") || "-"}\nاللوحة: ${d.get("artwork_title") || "-"}\nالمقاس: ${d.get("size_option") || "-"}`;
       window.open(`https://wa.me/201066448572?text=${encodeURIComponent(msg)}`, "_blank");
     }
   </script>

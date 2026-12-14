@@ -29,6 +29,19 @@
     }
     .brand { font-weight: 900; font-size: 1rem; letter-spacing: 0.3px; }
     .brand span { color: #ef233c; }
+    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .lang-btn {
+      background: #141418;
+      border: 1px solid #2e2e36;
+      color: #f4f4f5;
+      border-radius: 7px;
+      padding: 0.35rem 0.65rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lang-btn:hover { border-color: #d90429; color: #ef233c; }
     .menu-btn {
       background: #141418;
       border: 1px solid #2e2e36;
@@ -167,7 +180,6 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    /* Slide 1: 4 images combined inside one white frame */
     .collage-4 {
       width: 100%;
       height: 100%;
@@ -185,7 +197,6 @@
       background: #1c1c22;
     }
 
-    /* Slides 2..5: Single full-frame photo inside white frame */
     .single-photo {
       width: 100%;
       height: 100%;
@@ -247,7 +258,7 @@
     }
     .enter-gallery-btn:hover { background: #ef233c; transform: translateY(-2px); }
 
-    /* Gallery View (Hidden until entered) */
+    /* Gallery View */
     .gallery-view { display: none; min-height: calc(100vh - 56px); }
     .gallery-view.active { display: block; }
 
@@ -301,9 +312,9 @@
       color: #d4d4d8;
       border: 1px solid #27272a;
       border-radius: 50px;
-      padding: 0.4rem 0.95rem;
+      padding: 0.4rem 0.9rem;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
@@ -412,18 +423,21 @@
 </head>
 <body>
 
-  <!-- الشريط العلوي وزر القائمة الجانبية (☰) -->
+  <!-- الشريط العلوي وزر القائمة الجانبية (☰) وزر اللغة -->
   <header class="topbar">
     <div class="brand">RAMI ADEL <span>FINE ART</span></div>
-    <button class="menu-btn" onclick="openDrawer()" aria-label="القائمة">☰</button>
+    <div class="top-actions">
+      <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">EN</button>
+      <button class="menu-btn" onclick="openDrawer()" aria-label="Menu">☰</button>
+    </div>
   </header>
 
   <!-- خلفية والقائمة الجانبية -->
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
   <aside class="drawer" id="sideDrawer">
     <div class="drawer-header">
-      <span class="drawer-title">عن المصوّر والمعرض</span>
-      <button class="drawer-close" onclick="closeDrawer()" aria-label="إغلاق">×</button>
+      <span class="drawer-title" id="drawerTitle">عن المصوّر والمعرض</span>
+      <button class="drawer-close" onclick="closeDrawer()" aria-label="Close">×</button>
     </div>
 
     <!-- بريف تعريفي بالإنجليزي -->
@@ -436,7 +450,7 @@
 
     <!-- الحسابات والمنصات -->
     <div class="drawer-block">
-      <h4>Profiles &amp; Links</h4>
+      <h4 id="profilesTitle">Profiles &amp; Links</h4>
       <div class="social-links">
         <a class="social-link" href="https://www.instagram.com/rami_adel_photo/" target="_blank" rel="noopener">
           <span>Instagram (@rami_adel_photo)</span>
@@ -469,14 +483,13 @@
     </div>
   </aside>
 
-  <!-- الهيرو: فريم أبيض بـ 5 مراحل تلقائية من غير أي لوجوز فوق الصور -->
+  <!-- الهيرو: فريم أبيض بـ 5 مراحل تلقائية كل 4 ثواني -->
   <section class="hero" id="heroView">
     <div class="container" style="padding-bottom: 0;">
       <span class="badge">RAMI ADEL ART • FINE ART PRINTS</span>
-      <h1>مختارات <span>المعرض</span> المميزة</h1>
+      <h1 id="heroHeading">مختارات <span>المعرض</span> المميزة</h1>
 
       <div class="frame-stage" id="frameStage">
-        <!-- 1: فريم واحد يجمع الأربع صور معاً -->
         <div class="slide-panel active" data-slide="0">
           <div class="collage-4">
             <img src="baron_palace.jpg" alt="Baron Palace" onerror="handleImgError(this, 'baron_palace.jpg')">
@@ -486,22 +499,18 @@
           </div>
         </div>
 
-        <!-- 2: الصورة الأولى منفردة في فريم أبيض -->
         <div class="slide-panel" data-slide="1">
           <img class="single-photo" src="baron_palace.jpg" alt="Baron Palace" onerror="handleImgError(this, 'baron_palace.jpg')">
         </div>
 
-        <!-- 3: الصورة الثانية منفردة في فريم أبيض -->
         <div class="slide-panel" data-slide="2">
           <img class="single-photo" src="felucca_drama.jpg" alt="Felucca Drama" onerror="handleImgError(this, 'felucca_drama.jpg')">
         </div>
 
-        <!-- 4: الصورة الثالثة منفردة في فريم أبيض -->
         <div class="slide-panel" data-slide="3">
           <img class="single-photo" src="islamic_dome.jpg" alt="Islamic Dome" onerror="handleImgError(this, 'islamic_dome.jpg')">
         </div>
 
-        <!-- 5: الصورة الرابعة منفردة في فريم أبيض -->
         <div class="slide-panel" data-slide="4">
           <img class="single-photo" src="citadel_bw.jpg" alt="Citadel Black & White" onerror="handleImgError(this, 'citadel_bw.jpg')">
         </div>
@@ -520,25 +529,30 @@
         <div class="tagline-en">"Captured Moments. Timeless Walls. Own a Piece of the Story."</div>
       </div>
 
-      <button class="enter-gallery-btn" onclick="showGallery()">دخول المعرض (18 صورة) ←</button>
+      <button class="enter-gallery-btn" id="enterGalleryBtn" onclick="showGallery()">دخول المعرض (18 صورة) ←</button>
     </div>
   </section>
 
   <!-- صفحة المعرض (الـ 18 صورة مقسمة حسب الكاتيجوريز) -->
   <section class="container gallery-view" id="galleryView">
     <div class="section-head">
-      <h2>معرض <span>اللوحات</span> (18 عمل فني)</h2>
+      <h2 id="galleryHeading">معرض <span>اللوحات</span> (18 عمل فني)</h2>
       <div class="head-actions">
-        <button class="btn-outline" onclick="showHero()">← الواجهة الرئيسية</button>
-        <button class="btn-red" style="width: auto;" onclick="openOrderModal('طلب / استفسار عام')">نموذج الطلب</button>
+        <button class="btn-outline" id="backHomeBtn" onclick="showHero()">← الواجهة الرئيسية</button>
+        <button class="btn-red" id="openGeneralOrderBtn" style="width: auto;" onclick="openOrderModal(currentLang === 'ar' ? 'طلب / استفسار عام' : 'General Order / Inquiry')">نموذج الطلب</button>
       </div>
     </div>
 
     <div class="cat-tabs" id="categoryTabs">
-      <button class="cat-btn active" data-cat="all">الكل (18)</button>
-      <button class="cat-btn" data-cat="architecture">معماري وتراثي</button>
-      <button class="cat-btn" data-cat="nile">النيل والطبيعة</button>
-      <button class="cat-btn" data-cat="minimal">لحظات ومينيمال</button>
+      <button class="cat-btn active" data-cat="all" id="tab-all">الكل (18)</button>
+      <button class="cat-btn" data-cat="architecture" id="tab-architecture">معماري وتراثي</button>
+      <button class="cat-btn" data-cat="landscape" id="tab-landscape">لاندسكيب</button>
+      <button class="cat-btn" data-cat="creative-landscape" id="tab-creative-landscape">لاندسكيب إبداعي</button>
+      <button class="cat-btn" data-cat="motion" id="tab-motion">موشن / تعريض طويل</button>
+      <button class="cat-btn" data-cat="minimalism" id="tab-minimalism">مينيماليزم</button>
+      <button class="cat-btn" data-cat="creative-edit" id="tab-creative-edit">إبداع وتعديل فني</button>
+      <button class="cat-btn" data-cat="nile" id="tab-nile">النيل والطبيعة</button>
+      <button class="cat-btn" data-cat="minimal" id="tab-minimal">لحظات ومينيمال</button>
     </div>
 
     <div class="grid-18" id="galleryGrid"></div>
@@ -548,7 +562,7 @@
   <div class="modal-backdrop" id="orderModal" onclick="backdropClose(event)">
     <div class="modal-box">
       <button class="close-btn" onclick="closeOrderModal()">×</button>
-      <h3 style="font-size: 1rem; margin-bottom: 0.15rem;">طلب سريع</h3>
+      <h3 id="modalTitle" style="font-size: 1rem; margin-bottom: 0.15rem;">طلب سريع</h3>
       <p id="selectedArtLabel" style="font-size: 0.76rem; color: #ef233c; margin-bottom: 0.65rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></p>
 
       <form id="artworkOrderForm" action="https://api.web3forms.com/submit" method="POST">
@@ -558,15 +572,15 @@
         <input type="hidden" id="artwork_title" name="artwork_title">
 
         <div class="field">
-          <input type="text" name="customer_name" required placeholder="الاسم">
+          <input type="text" id="inputName" name="customer_name" required placeholder="الاسم">
         </div>
 
         <div class="field">
-          <input type="tel" name="customer_phone" required placeholder="رقم الموبايل / واتساب">
+          <input type="tel" id="inputPhone" name="customer_phone" required placeholder="رقم الموبايل / واتساب">
         </div>
 
         <div class="field" style="margin-bottom: 0.55rem;">
-          <select name="size_option">
+          <select id="inputSize" name="size_option">
             <option value="40x50 cm Framed Print">40×50 سم — Framed</option>
             <option value="50x70 cm Framed Print">50×70 سم — Framed</option>
             <option value="70x100 cm Framed Print">70×100 سم — Framed</option>
@@ -575,8 +589,8 @@
         </div>
 
         <div class="modal-actions">
-          <button type="submit" class="btn-red" style="flex: 1.3; padding: 0.45rem 0.5rem; font-size: 0.78rem;">إرسال</button>
-          <button type="button" class="btn-wa" onclick="sendOrderToWhatsApp()">واتساب</button>
+          <button type="submit" class="btn-red" id="submitBtn" style="flex: 1.3; padding: 0.45rem 0.5rem; font-size: 0.78rem;">إرسال</button>
+          <button type="button" class="btn-wa" id="waBtn" onclick="sendOrderToWhatsApp()">واتساب</button>
         </div>
 
         <p id="formStatus" style="margin-top: 0.45rem; font-size: 0.76rem;"></p>
@@ -585,6 +599,140 @@
   </div>
 
   <script>
+    let currentLang = "ar";
+    let activeCategory = "all";
+
+    const i18n = {
+      ar: {
+        dir: "rtl",
+        langBtn: "EN",
+        drawerTitle: "عن المصوّر والمعرض",
+        profilesTitle: "الحسابات والمنصات",
+        heroHeading: 'مختارات <span>المعرض</span> المميزة',
+        enterGallery: "دخول المعرض (18 صورة) ←",
+        galleryHeading: 'معرض <span>اللوحات</span> (18 عمل فني)',
+        backHome: "← الواجهة الرئيسية",
+        orderFormBtn: "نموذج الطلب",
+        orderBtn: "اطلب",
+        modalTitle: "طلب سريع",
+        artPrefix: "اللوحة: ",
+        namePlaceholder: "الاسم",
+        phonePlaceholder: "رقم الموبايل / واتساب",
+        customSize: "مقاس آخر",
+        submit: "إرسال",
+        wa: "واتساب",
+        sending: "جاري الإرسال...",
+        sentOk: "تم إرسال الطلب بنجاح!",
+        sentFail: "تعذر الإرسال، جرّب واتساب.",
+        netErr: "خطأ في الاتصال، جرّب واتساب.",
+        cats: {
+          all: "الكل (18)",
+          architecture: "معماري وتراثي",
+          landscape: "لاندسكيب",
+          "creative-landscape": "لاندسكيب إبداعي",
+          motion: "موشن / تعريض طويل",
+          minimalism: "مينيماليزم",
+          "creative-edit": "إبداع وتعديل فني",
+          nile: "النيل والطبيعة",
+          minimal: "لحظات ومينيمال"
+        }
+      },
+      en: {
+        dir: "ltr",
+        langBtn: "عربي",
+        drawerTitle: "About Photographer & Gallery",
+        profilesTitle: "Profiles & Links",
+        heroHeading: 'Featured <span>Gallery</span> Selection',
+        enterGallery: "Enter Gallery (18 Works) →",
+        galleryHeading: 'Art <span>Gallery</span> (18 Works)',
+        backHome: "← Home Hero",
+        orderFormBtn: "Order Form",
+        orderBtn: "Order",
+        modalTitle: "Quick Order",
+        artPrefix: "Artwork: ",
+        namePlaceholder: "Your Name",
+        phonePlaceholder: "Phone / WhatsApp",
+        customSize: "Custom Size",
+        submit: "Send",
+        wa: "WhatsApp",
+        sending: "Sending...",
+        sentOk: "Order sent successfully!",
+        sentFail: "Could not send, try WhatsApp.",
+        netErr: "Connection error, try WhatsApp.",
+        cats: {
+          all: "All (18)",
+          architecture: "Architecture & Heritage",
+          landscape: "Landscape",
+          "creative-landscape": "Creative Landscape",
+          motion: "Motion Long Exposure",
+          minimalism: "Minimalism",
+          "creative-edit": "Creative Edit",
+          nile: "Nile & Nature",
+          minimal: "Minimal & Moments"
+        }
+      }
+    };
+
+    const artworks = [
+      { file: "baron_palace.jpg", ar: "قصر البارون", en: "Baron Palace", cat: "architecture" },
+      { file: "alex_library.jpg", ar: "مكتبة الإسكندرية", en: "Alexandria Library", cat: "architecture" },
+      { file: "cairo_tower.jpg", ar: "برج القاهرة", en: "Cairo Tower", cat: "architecture" },
+      { file: "citadel_bw.jpg", ar: "القلعة — أبيض وأسود", en: "Citadel — Black & White", cat: "architecture" },
+      { file: "citadel_color.jpg", ar: "القلعة — ألوان", en: "Citadel — Color", cat: "architecture" },
+      { file: "islamic_dome.jpg", ar: "قبة معمارية", en: "Islamic Dome", cat: "architecture" },
+
+      { file: "madinah_dusk.jpg", ar: "المدينة المنورة — غسق", en: "Madinah Dusk", cat: "landscape" },
+      { file: "makkah_tawaf.jpg", ar: "مكة المكرمة", en: "Makkah Tawaf", cat: "motion" },
+      { file: "mosque_scaffolding.jpg", ar: "مسجد وتفاصيل", en: "Mosque Scaffolding", cat: "minimalism" },
+      { file: "tower_crane.jpg", ar: "رافعة أفق", en: "Tower Crane", cat: "creative-edit" },
+      { file: "felucca_drama.jpg", ar: "فلوكة النيل", en: "Felucca Drama", cat: "creative-landscape" },
+      { file: "felucca_sunset.jpg", ar: "فلوكة عند الغروب", en: "Felucca Sunset", cat: "landscape" },
+      { file: "nile_palms.jpg", ar: "النيل والنخيل", en: "Nile & Palms", cat: "landscape" },
+      { file: "boat_house_bw.jpg", ar: "مركب ومنزل — أبيض وأسود", en: "Boat House B&W", cat: "landscape" },
+      { file: "flying_pigeons.jpg", ar: "حمام طائر", en: "Flying Pigeons", cat: "minimalism" },
+
+      { file: "soaring_bird.jpg", ar: "طائر محلق", en: "Soaring Bird", cat: "nile" },
+      { file: "blue_smoke.jpg", ar: "دخان أزرق", en: "Blue Smoke", cat: "minimal" },
+      { file: "urban_sunset.jpg", ar: "غروب حضري", en: "Urban Sunset", cat: "minimal" }
+    ];
+
+    function toggleLanguage() {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      const t = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById("langToggle").textContent = t.langBtn;
+      document.getElementById("drawerTitle").textContent = t.drawerTitle;
+      document.getElementById("profilesTitle").textContent = t.profilesTitle;
+      document.getElementById("heroHeading").innerHTML = t.heroHeading;
+      document.getElementById("enterGalleryBtn").textContent = t.enterGallery;
+      document.getElementById("galleryHeading").innerHTML = t.galleryHeading;
+      document.getElementById("backHomeBtn").textContent = t.backHome;
+      document.getElementById("openGeneralOrderBtn").textContent = t.orderFormBtn;
+      document.getElementById("modalTitle").textContent = t.modalTitle;
+      document.getElementById("inputName").placeholder = t.namePlaceholder;
+      document.getElementById("inputPhone").placeholder = t.phonePlaceholder;
+      document.getElementById("inputSize").options[3].textContent = t.customSize;
+      document.getElementById("submitBtn").textContent = t.submit;
+      document.getElementById("waBtn").textContent = t.wa;
+
+      Object.keys(t.cats).forEach((key) => {
+        const el = document.getElementById("tab-" + key);
+        if (el) el.textContent = t.cats[key];
+      });
+
+      if (artworkInput.value) {
+        selectedArtLabel.textContent = t.artPrefix + artworkInput.value;
+      }
+
+      renderGallery(activeCategory);
+    }
+
     const slides = document.querySelectorAll(".slide-panel");
     const dots = document.querySelectorAll(".dot-btn");
     let currentSlide = 0;
@@ -595,14 +743,14 @@
       dots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
     }
 
+    const heroView = document.getElementById("heroView");
+    const galleryView = document.getElementById("galleryView");
+
     setInterval(() => {
       if (heroView.style.display !== "none") {
         goToSlide(currentSlide + 1);
       }
-    }, 2800);
-
-    const heroView = document.getElementById("heroView");
-    const galleryView = document.getElementById("galleryView");
+    }, 4000);
 
     function showGallery() {
       heroView.style.display = "none";
@@ -644,49 +792,24 @@
       }
     }
 
-    const categoryLabels = {
-      architecture: "معماري وتراثي",
-      nile: "النيل والطبيعة",
-      minimal: "لحظات ومينيمال"
-    };
-
-    const artworks = [
-      { file: "baron_palace.jpg", name: "قصر البارون", cat: "architecture" },
-      { file: "alex_library.jpg", name: "مكتبة الإسكندرية", cat: "architecture" },
-      { file: "cairo_tower.jpg", name: "برج القاهرة", cat: "architecture" },
-      { file: "citadel_bw.jpg", name: "القلعة — أبيض وأسود", cat: "architecture" },
-      { file: "citadel_color.jpg", name: "القلعة — ألوان", cat: "architecture" },
-      { file: "islamic_dome.jpg", name: "قبة معمارية", cat: "architecture" },
-      { file: "madinah_dusk.jpg", name: "المدينة المنورة — غسق", cat: "architecture" },
-      { file: "makkah_tawaf.jpg", name: "مكة المكرمة", cat: "architecture" },
-      { file: "mosque_scaffolding.jpg", name: "مسجد وتفاصيل", cat: "architecture" },
-      { file: "tower_crane.jpg", name: "رافعة أفق", cat: "architecture" },
-
-      { file: "felucca_drama.jpg", name: "فلوكة النيل", cat: "nile" },
-      { file: "felucca_sunset.jpg", name: "فلوكة عند الغروب", cat: "nile" },
-      { file: "nile_palms.jpg", name: "النيل والنخيل", cat: "nile" },
-      { file: "boat_house_bw.jpg", name: "مركب ومنزل — أبيض وأسود", cat: "nile" },
-      { file: "flying_pigeons.jpg", name: "حمام طائر", cat: "nile" },
-      { file: "soaring_bird.jpg", name: "طائر محلق", cat: "nile" },
-
-      { file: "blue_smoke.jpg", name: "دخان أزرق", cat: "minimal" },
-      { file: "urban_sunset.jpg", name: "غروب حضري", cat: "minimal" }
-    ];
-
     const galleryGrid = document.getElementById("galleryGrid");
 
     function renderGallery(filterCat = "all") {
+      activeCategory = filterCat;
+      const t = i18n[currentLang];
       galleryGrid.innerHTML = "";
       const list = filterCat === "all" ? artworks : artworks.filter(a => a.cat === filterCat);
       list.forEach((art) => {
+        const title = art[currentLang] || art.ar;
+        const catText = t.cats[art.cat] || "";
         const card = document.createElement("div");
         card.className = "mini-card";
         card.innerHTML = `
-          <img src="${art.file}" alt="${art.name}" onerror="handleImgError(this, '${art.file}')">
+          <img src="${art.file}" alt="${title}" onerror="handleImgError(this, '${art.file}')">
           <div class="mini-body">
-            <div class="mini-cat">${categoryLabels[art.cat] || ""}</div>
-            <div class="mini-title">${art.name}</div>
-            <button class="btn-red" onclick="openOrderModal('${art.name}')">اطلب</button>
+            <div class="mini-cat">${catText}</div>
+            <div class="mini-title">${title}</div>
+            <button class="btn-red" onclick="openOrderModal('${title.replace(/'/g, "\\'")}')">${t.orderBtn}</button>
           </div>
         `;
         galleryGrid.appendChild(card);
@@ -709,7 +832,7 @@
 
     function openOrderModal(title) {
       artworkInput.value = title;
-      selectedArtLabel.textContent = "اللوحة: " + title;
+      selectedArtLabel.textContent = i18n[currentLang].artPrefix + title;
       modal.classList.add("active");
     }
 
@@ -726,22 +849,23 @@
 
     orderForm.addEventListener("submit", async function (e) {
       e.preventDefault();
+      const t = i18n[currentLang];
       statusText.style.color = "#f4f4f5";
-      statusText.textContent = "جاري الإرسال...";
+      statusText.textContent = t.sending;
       try {
         const res = await fetch(orderForm.action, { method: "POST", body: new FormData(orderForm) });
         const data = await res.json();
         if (data.success) {
           statusText.style.color = "#4ade80";
-          statusText.textContent = "تم إرسال الطلب بنجاح!";
+          statusText.textContent = t.sentOk;
           orderForm.reset();
         } else {
           statusText.style.color = "#f87171";
-          statusText.textContent = "تعذر الإرسال، جرّب واتساب.";
+          statusText.textContent = t.sentFail;
         }
       } catch {
         statusText.style.color = "#f87171";
-        statusText.textContent = "خطأ في الاتصال، جرّب واتساب.";
+        statusText.textContent = t.netErr;
       }
     });
 

@@ -7,14 +7,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    html, body {
       background: #09090b;
       color: #f4f4f5;
       font-family: 'Cairo', sans-serif;
       line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100%;
     }
 
-    /* Top Bar & Hamburger Menu */
+    /* Single Top Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -22,37 +24,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.75rem 5%;
-      background: rgba(9, 9, 11, 0.92);
+      padding: 0.72rem 5%;
+      background: rgba(9, 9, 11, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid #27272a;
     }
-    .brand { font-weight: 900; font-size: 1rem; letter-spacing: 0.3px; }
+    .brand { font-weight: 900; font-size: 0.98rem; letter-spacing: 0.3px; white-space: nowrap; }
     .brand span { color: #ef233c; }
-    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
-    .lang-btn {
+    .top-actions { display: flex; align-items: center; gap: 0.45rem; }
+    .lang-btn, .menu-btn {
       background: #141418;
       border: 1px solid #2e2e36;
       color: #f4f4f5;
       border-radius: 7px;
-      padding: 0.35rem 0.65rem;
+      padding: 0.34rem 0.65rem;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 800;
+      line-height: 1.2;
       cursor: pointer;
     }
-    .lang-btn:hover { border-color: #d90429; color: #ef233c; }
-    .menu-btn {
-      background: #141418;
-      border: 1px solid #2e2e36;
-      color: #f4f4f5;
-      border-radius: 7px;
-      padding: 0.35rem 0.65rem;
-      font-size: 1.15rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-    .menu-btn:hover { border-color: #d90429; color: #ef233c; }
+    .lang-btn:hover, .menu-btn:hover { border-color: #d90429; color: #ef233c; }
 
     /* Side Drawer */
     .drawer-backdrop {
@@ -130,17 +122,40 @@
     }
     .social-link:hover { border-color: #d90429; color: #ef233c; }
 
-    .container { max-width: 1160px; margin: 0 auto; padding: 1.8rem 5%; }
+    .container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 1.4rem 5% 2rem; }
 
-    /* Soft Opening Offer Banner */
+    /* Hero Section */
+    .hero {
+      min-height: calc(100vh - 54px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      background: radial-gradient(circle at top center, rgba(217, 4, 41, 0.15), #09090b 68%);
+      text-align: center;
+      padding-top: 1.1rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(217, 4, 41, 0.15);
+      color: #ef233c;
+      border: 1px solid #d90429;
+      padding: 0.18rem 0.85rem;
+      border-radius: 50px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+    h1 { font-size: clamp(1.45rem, 3.2vw, 2.05rem); font-weight: 900; margin-bottom: 0.75rem; }
+    h1 span { color: #ef233c; }
+
     .offer-banner {
-      max-width: 740px;
-      margin: 0 auto 0.95rem;
-      background: linear-gradient(90deg, rgba(217, 4, 41, 0.22), rgba(239, 35, 60, 0.12));
+      max-width: 680px;
+      margin: 0 auto 1rem;
+      background: linear-gradient(90deg, rgba(217, 4, 41, 0.2), rgba(239, 35, 60, 0.1));
       border: 1px solid #ef233c;
       border-radius: 8px;
-      padding: 0.48rem 0.95rem;
-      font-size: 0.82rem;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: #fff;
       display: inline-block;
@@ -148,44 +163,20 @@
     .offer-banner span {
       background: #d90429;
       color: #fff;
-      padding: 0.1rem 0.5rem;
+      padding: 0.08rem 0.5rem;
       border-radius: 50px;
       margin: 0 0.25rem;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
     }
 
-    /* Hero Live White-Frame Showcase */
-    .hero {
-      min-height: calc(100vh - 56px);
-      display: flex;
-      align-items: center;
-      background: radial-gradient(circle at top center, rgba(217, 4, 41, 0.16), #09090b 70%);
-      text-align: center;
-      padding: 1.4rem 0 2.2rem;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(217, 4, 41, 0.16);
-      color: #ef233c;
-      border: 1px solid #d90429;
-      padding: 0.2rem 0.9rem;
-      border-radius: 50px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-    h1 { font-size: clamp(1.45rem, 3.2vw, 2.1rem); font-weight: 900; margin-bottom: 0.85rem; }
-    h1 span { color: #ef233c; }
-
+    /* White Frame Showcase */
     .frame-stage {
-      max-width: 720px;
-      margin: 0 auto 1rem;
+      max-width: 680px;
+      margin: 0 auto 0.9rem;
       background: #ffffff;
-      padding: clamp(12px, 2.4vw, 24px);
+      padding: clamp(12px, 2.2vw, 22px);
       border-radius: 4px;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.12);
-      position: relative;
-      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
     }
     .slide-panel {
       display: none;
@@ -193,16 +184,15 @@
       aspect-ratio: 16 / 10;
       background: #141418;
       overflow: hidden;
-      animation: fadeSlide 0.55s ease;
+      animation: fadeSlide 0.45s ease;
     }
     .slide-panel.active { display: block; }
 
     @keyframes fadeSlide {
-      from { opacity: 0.25; transform: scale(0.992); }
-      to { opacity: 1; transform: scale(1); }
+      from { opacity: 0.3; }
+      to { opacity: 1; }
     }
 
-    /* 4 Equal Cells Inside White Frame */
     .collage-4 {
       width: 100%;
       height: 100%;
@@ -224,7 +214,6 @@
       object-fit: cover;
       display: block;
     }
-
     .single-photo {
       width: 100%;
       height: 100%;
@@ -234,11 +223,12 @@
     }
 
     .slide-dots {
+      direction: ltr;
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 0.45rem;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1rem;
     }
     .dot-btn {
       width: 9px;
@@ -258,16 +248,29 @@
     }
 
     .tagline {
-      max-width: 740px;
-      margin: 0 auto 1.2rem;
-      padding: 0.9rem 1.25rem;
+      max-width: 680px;
+      margin: 0 auto 1.15rem;
+      padding: 0.85rem 1.15rem;
       background: #121216;
       border-right: 4px solid #d90429;
       border-left: 4px solid #d90429;
       border-radius: 8px;
     }
-    .tagline-ar { font-size: clamp(1rem, 2vw, 1.22rem); font-weight: 800; }
-    .tagline-en { font-size: 0.88rem; color: #ef233c; font-style: italic; }
+    .tagline-ar {
+      direction: rtl;
+      text-align: center;
+      font-size: clamp(0.98rem, 2vw, 1.18rem);
+      font-weight: 800;
+      margin-bottom: 0.22rem;
+    }
+    .tagline-en {
+      direction: ltr;
+      text-align: center;
+      font-size: 0.86rem;
+      color: #ef233c;
+      font-style: italic;
+      unicode-bidi: isolate;
+    }
 
     .enter-gallery-btn {
       display: inline-flex;
@@ -276,7 +279,7 @@
       background: #d90429;
       color: #fff;
       border: none;
-      padding: 0.62rem 1.65rem;
+      padding: 0.65rem 1.7rem;
       border-radius: 50px;
       font-family: 'Cairo', sans-serif;
       font-weight: 800;
@@ -287,7 +290,7 @@
     .enter-gallery-btn:hover { background: #ef233c; transform: translateY(-2px); }
 
     /* Gallery View */
-    .gallery-view { display: none; min-height: calc(100vh - 56px); }
+    .gallery-view { display: none; min-height: calc(100vh - 54px); }
     .gallery-view.active { display: block; }
 
     .section-head {
@@ -560,7 +563,6 @@
 </head>
 <body>
 
-  <!-- الشريط العلوي وزر القائمة الجانبية (☰) وزر اللغة -->
   <header class="topbar">
     <div class="brand">RAMI ADEL <span>FINE ART</span></div>
     <div class="top-actions">
@@ -569,7 +571,6 @@
     </div>
   </header>
 
-  <!-- خلفية والقائمة الجانبية -->
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
   <aside class="drawer" id="sideDrawer">
     <div class="drawer-header">
@@ -617,9 +618,8 @@
     </div>
   </aside>
 
-  <!-- الهيرو: عرض Soft Opening 20% + فريم أبيض بـ 5 مراحل تلقائية كل 4 ثواني -->
   <section class="hero" id="heroView">
-    <div class="container" style="padding-bottom: 0;">
+    <div class="container">
       <span class="badge">RAMI ADEL ART • FINE ART PRINTS</span>
       <h1 id="heroHeading">مختارات <span>المعرض</span> المميزة</h1>
       <div>
@@ -672,7 +672,6 @@
     </div>
   </section>
 
-  <!-- صفحة المعرض (الـ 18 صورة مقسمة حسب الكاتيجوريز) -->
   <section class="container gallery-view" id="galleryView">
     <div class="section-head">
       <h2 id="galleryHeading">معرض <span>اللوحات</span> (18 عمل فني)</h2>
@@ -709,7 +708,6 @@
     <div class="grid-18" id="galleryGrid"></div>
   </section>
 
-  <!-- نافذة معاينة التفاصيل والزووم -->
   <div class="detail-backdrop" id="detailModal" onclick="detailBackdropClose(event)">
     <div class="detail-box">
       <button class="close-btn" onclick="closeDetailModal()">×</button>
@@ -731,7 +729,6 @@
     </div>
   </div>
 
-  <!-- نافذة الفورم المباشر إلى واتساب -->
   <div class="modal-backdrop" id="orderModal" onclick="backdropClose(event)">
     <div class="modal-box">
       <button class="close-btn" onclick="closeOrderModal()">×</button>
@@ -880,7 +877,6 @@
       { file: "citadel_bw.jpg", ar: "القلعة — أبيض وأسود", en: "Citadel — Black & White", cat: "architecture" },
       { file: "citadel_color.jpg", ar: "القلعة — ألوان", en: "Citadel — Color", cat: "architecture" },
       { file: "islamic_dome.jpg", ar: "قبة معمارية", en: "Islamic Dome", cat: "architecture" },
-
       { file: "madinah_dusk.jpg", ar: "المدينة المنورة — غسق", en: "Madinah Dusk", cat: "landscape" },
       { file: "makkah_tawaf.jpg", ar: "مكة المكرمة", en: "Makkah Tawaf", cat: "motion" },
       { file: "mosque_scaffolding.jpg", ar: "مسجد وتفاصيل", en: "Mosque Scaffolding", cat: "minimalism" },
@@ -890,7 +886,6 @@
       { file: "nile_palms.jpg", ar: "النيل والنخيل", en: "Nile & Palms", cat: "landscape" },
       { file: "boat_house_bw.jpg", ar: "مركب ومنزل — أبيض وأسود", en: "Boat House B&W", cat: "landscape" },
       { file: "flying_pigeons.jpg", ar: "حمام طائر", en: "Flying Pigeons", cat: "minimalism" },
-
       { file: "soaring_bird.jpg", ar: "طائر محلق", en: "Soaring Bird", cat: "nile" },
       { file: "blue_smoke.jpg", ar: "دخان أزرق", en: "Blue Smoke", cat: "minimal" },
       { file: "urban_sunset.jpg", ar: "غروب حضري", en: "Urban Sunset", cat: "minimal" }
@@ -1160,1197 +1155,6 @@
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
       window.location.href = waUrl;
-    }
-  </script>
-</body>
-</html>
- html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رامي عادل | Rami Adel Fine Art</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #09090b;
-      color: #f4f4f5;
-      font-family: 'Cairo', sans-serif;
-      line-height: 1.6;
-    }
-
-    /* Top Bar & Hamburger Menu */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 500;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.75rem 5%;
-      background: rgba(9, 9, 11, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid #27272a;
-    }
-    .brand { font-weight: 900; font-size: 1rem; letter-spacing: 0.3px; }
-    .brand span { color: #ef233c; }
-    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
-    .lang-btn {
-      background: #141418;
-      border: 1px solid #2e2e36;
-      color: #f4f4f5;
-      border-radius: 7px;
-      padding: 0.35rem 0.65rem;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .lang-btn:hover { border-color: #d90429; color: #ef233c; }
-    .menu-btn {
-      background: #141418;
-      border: 1px solid #2e2e36;
-      color: #f4f4f5;
-      border-radius: 7px;
-      padding: 0.35rem 0.65rem;
-      font-size: 1.15rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-    .menu-btn:hover { border-color: #d90429; color: #ef233c; }
-
-    /* Side Drawer */
-    .drawer-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      z-index: 900;
-    }
-    .drawer-backdrop.active { display: block; }
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: -340px;
-      width: 320px;
-      max-width: 88vw;
-      height: 100vh;
-      background: #111115;
-      border-left: 1px solid #27272a;
-      z-index: 950;
-      padding: 1.25rem;
-      overflow-y: auto;
-      transition: right 0.25s ease;
-    }
-    .drawer.active { right: 0; }
-    .drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 0.75rem;
-      margin-bottom: 1rem;
-      border-bottom: 1px solid #27272a;
-    }
-    .drawer-title { font-weight: 800; font-size: 1rem; color: #ef233c; }
-    .drawer-close {
-      background: transparent;
-      border: none;
-      color: #a1a1aa;
-      font-size: 1.35rem;
-      cursor: pointer;
-    }
-    .drawer-block {
-      background: #16161c;
-      border: 1px solid #24242c;
-      border-radius: 9px;
-      padding: 0.85rem;
-      margin-bottom: 0.9rem;
-    }
-    .drawer-block h4 {
-      font-size: 0.88rem;
-      font-weight: 800;
-      margin-bottom: 0.45rem;
-      color: #ffffff;
-    }
-    .bio-en {
-      direction: ltr;
-      text-align: left;
-      font-size: 0.82rem;
-      color: #c4c4cc;
-      line-height: 1.55;
-    }
-    .social-links { display: flex; flex-direction: column; gap: 0.45rem; }
-    .social-link {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      text-decoration: none;
-      color: #f4f4f5;
-      background: #0d0d10;
-      border: 1px solid #27272a;
-      border-radius: 7px;
-      padding: 0.45rem 0.7rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-    .social-link:hover { border-color: #d90429; color: #ef233c; }
-
-    .container { max-width: 1160px; margin: 0 auto; padding: 1.8rem 5%; }
-
-    /* Soft Opening Offer Banner */
-    .offer-banner {
-      max-width: 740px;
-      margin: 0 auto 0.95rem;
-      background: linear-gradient(90deg, rgba(217, 4, 41, 0.22), rgba(239, 35, 60, 0.12));
-      border: 1px solid #ef233c;
-      border-radius: 8px;
-      padding: 0.48rem 0.95rem;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: #fff;
-      display: inline-block;
-    }
-    .offer-banner span {
-      background: #d90429;
-      color: #fff;
-      padding: 0.1rem 0.5rem;
-      border-radius: 50px;
-      margin: 0 0.25rem;
-      font-size: 0.76rem;
-    }
-
-    /* Hero Live White-Frame Showcase */
-    .hero {
-      min-height: calc(100vh - 56px);
-      display: flex;
-      align-items: center;
-      background: radial-gradient(circle at top center, rgba(217, 4, 41, 0.16), #09090b 70%);
-      text-align: center;
-      padding: 1.4rem 0 2.2rem;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(217, 4, 41, 0.16);
-      color: #ef233c;
-      border: 1px solid #d90429;
-      padding: 0.2rem 0.9rem;
-      border-radius: 50px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-    h1 { font-size: clamp(1.45rem, 3.2vw, 2.1rem); font-weight: 900; margin-bottom: 0.85rem; }
-    h1 span { color: #ef233c; }
-
-    .frame-stage {
-      max-width: 720px;
-      margin: 0 auto 1rem;
-      background: #ffffff;
-      padding: clamp(12px, 2.4vw, 24px);
-      border-radius: 4px;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.12);
-      position: relative;
-      overflow: hidden;
-    }
-    .slide-panel {
-      display: none;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: #141418;
-      overflow: hidden;
-      animation: fadeSlide 0.55s ease;
-    }
-    .slide-panel.active { display: block; }
-
-    @keyframes fadeSlide {
-      from { opacity: 0.25; transform: scale(0.992); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    /* 4 Equal Cells Inside White Frame */
-    .collage-4 {
-      width: 100%;
-      height: 100%;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: repeat(2, 1fr);
-      gap: 6px;
-      background: #ffffff;
-    }
-    .collage-cell {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #1c1c22;
-    }
-    .collage-cell img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .single-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      background: #1c1c22;
-    }
-
-    .slide-dots {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 0.45rem;
-      margin-bottom: 1.1rem;
-    }
-    .dot-btn {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      border: 1px solid #71717a;
-      background: transparent;
-      cursor: pointer;
-      padding: 0;
-      transition: 0.2s;
-    }
-    .dot-btn.active {
-      width: 22px;
-      border-radius: 50px;
-      background: #ef233c;
-      border-color: #ef233c;
-    }
-
-    .tagline {
-      max-width: 740px;
-      margin: 0 auto 1.2rem;
-      padding: 0.9rem 1.25rem;
-      background: #121216;
-      border-right: 4px solid #d90429;
-      border-left: 4px solid #d90429;
-      border-radius: 8px;
-    }
-    .tagline-ar { font-size: clamp(1rem, 2vw, 1.22rem); font-weight: 800; }
-    .tagline-en { font-size: 0.88rem; color: #ef233c; font-style: italic; }
-
-    .enter-gallery-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: #d90429;
-      color: #fff;
-      border: none;
-      padding: 0.62rem 1.65rem;
-      border-radius: 50px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .enter-gallery-btn:hover { background: #ef233c; transform: translateY(-2px); }
-
-    /* Gallery View */
-    .gallery-view { display: none; min-height: calc(100vh - 56px); }
-    .gallery-view.active { display: block; }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      margin-bottom: 0.8rem;
-    }
-    .section-head h2 { font-size: 1.35rem; font-weight: 800; }
-    .section-head h2 span { color: #ef233c; }
-
-    .price-range-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      background: #121216;
-      border: 1px solid #27272a;
-      border-radius: 9px;
-      padding: 0.6rem 0.85rem;
-      margin-bottom: 1rem;
-      font-size: 0.78rem;
-      color: #d4d4d8;
-    }
-    .price-range-strip span strong { color: #ef233c; }
-
-    .head-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .btn-outline {
-      background: #141418;
-      color: #f4f4f5;
-      border: 1px solid #2e2e36;
-      border-radius: 6px;
-      padding: 0.45rem 0.85rem;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .btn-outline:hover { border-color: #d90429; color: #ef233c; }
-
-    .btn-red {
-      background: #d90429;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 0.48rem 0.8rem;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-      width: 100%;
-    }
-    .btn-red:hover { background: #ef233c; }
-
-    .cat-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.35rem;
-    }
-    .cat-btn {
-      background: #141418;
-      color: #d4d4d8;
-      border: 1px solid #27272a;
-      border-radius: 50px;
-      padding: 0.4rem 0.9rem;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .cat-btn:hover { border-color: #d90429; color: #fff; }
-    .cat-btn.active {
-      background: #d90429;
-      border-color: #d90429;
-      color: #fff;
-    }
-
-    .grid-18 {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-      gap: 0.95rem;
-    }
-    .mini-card {
-      background: #141418;
-      border: 1px solid #27272a;
-      border-radius: 8px;
-      overflow: hidden;
-      transition: 0.2s;
-    }
-    .mini-card:hover { border-color: #d90429; }
-    .mini-card img {
-      width: 100%;
-      height: 140px;
-      object-fit: cover;
-      background: #1c1c22;
-      display: block;
-      cursor: zoom-in;
-    }
-    .mini-body { padding: 0.65rem; }
-    .mini-cat {
-      font-size: 0.7rem;
-      color: #ef233c;
-      font-weight: 700;
-      margin-bottom: 0.15rem;
-    }
-    .mini-title {
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin-bottom: 0.15rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      cursor: pointer;
-    }
-    .mini-range {
-      font-size: 0.72rem;
-      color: #a1a1aa;
-      margin-bottom: 0.45rem;
-    }
-
-    /* Artwork Detail & Zoom Modal */
-    .detail-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.88);
-      z-index: 980;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-    .detail-backdrop.active { display: flex; }
-    .detail-box {
-      width: 100%;
-      max-width: 520px;
-      background: #141418;
-      border: 1px solid #d90429;
-      border-radius: 12px;
-      padding: 1rem;
-      position: relative;
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-    .zoom-viewport {
-      width: 100%;
-      max-height: 54vh;
-      overflow: auto;
-      background: #09090b;
-      border-radius: 8px;
-      border: 1px solid #27272a;
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .zoom-viewport img {
-      max-width: 100%;
-      max-height: 52vh;
-      object-fit: contain;
-      transition: transform 0.25s ease;
-      transform-origin: center center;
-      display: block;
-    }
-    .zoom-controls {
-      display: flex;
-      gap: 0.4rem;
-      margin-bottom: 0.75rem;
-    }
-    .zoom-btn {
-      flex: 1;
-      background: #1c1c22;
-      color: #f4f4f5;
-      border: 1px solid #32323c;
-      border-radius: 6px;
-      padding: 0.35rem 0.5rem;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .zoom-btn:hover { border-color: #ef233c; color: #ef233c; }
-    .detail-meta {
-      background: #101014;
-      border: 1px solid #24242c;
-      border-radius: 8px;
-      padding: 0.7rem 0.85rem;
-      margin-bottom: 0.8rem;
-      font-size: 0.8rem;
-    }
-    .detail-meta div { margin-bottom: 0.25rem; }
-    .detail-meta div:last-child { margin-bottom: 0; }
-
-    /* Compact Modal Form */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      z-index: 999;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-    .modal-backdrop.active { display: flex; }
-    .modal-box {
-      width: 100%;
-      max-width: 370px;
-      background: #141418;
-      border: 1px solid #d90429;
-      border-radius: 10px;
-      padding: 0.95rem 1rem;
-      position: relative;
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-    .close-btn {
-      position: absolute;
-      top: 0.55rem;
-      left: 0.7rem;
-      background: transparent;
-      border: none;
-      color: #a1a1aa;
-      font-size: 1.15rem;
-      cursor: pointer;
-    }
-    .field { margin-bottom: 0.5rem; }
-    .field input, .field select {
-      width: 100%;
-      padding: 0.42rem 0.6rem;
-      border-radius: 6px;
-      border: 1px solid #2e2e36;
-      background: #0b0b0e;
-      color: #fff;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.82rem;
-    }
-    .price-box {
-      background: #0f0f13;
-      border: 1px solid #2e2e36;
-      border-radius: 6px;
-      padding: 0.45rem 0.65rem;
-      margin-bottom: 0.55rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      gap: 0.4rem;
-    }
-    .price-old { text-decoration: line-through; color: #a1a1aa; margin-inline-end: 0.35rem; }
-    .price-box strong { color: #4ade80; font-size: 0.86rem; }
-    .modal-actions { display: flex; gap: 0.4rem; margin-top: 0.55rem; }
-    .btn-wa {
-      flex: 1;
-      background: transparent;
-      color: #25d366;
-      border: 1px solid #25d366;
-      border-radius: 6px;
-      padding: 0.45rem 0.5rem;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- الشريط العلوي وزر القائمة الجانبية (☰) وزر اللغة -->
-  <header class="topbar">
-    <div class="brand">RAMI ADEL <span>FINE ART</span></div>
-    <div class="top-actions">
-      <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">EN</button>
-      <button class="menu-btn" onclick="openDrawer()" aria-label="Menu">☰</button>
-    </div>
-  </header>
-
-  <!-- خلفية والقائمة الجانبية -->
-  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
-  <aside class="drawer" id="sideDrawer">
-    <div class="drawer-header">
-      <span class="drawer-title" id="drawerTitle">عن المصوّر والمعرض</span>
-      <button class="drawer-close" onclick="closeDrawer()" aria-label="Close">×</button>
-    </div>
-
-    <div class="drawer-block">
-      <h4>About / Bio</h4>
-      <p class="bio-en">
-        Rami Adel is a photographer and structural engineer focused on architectural geometry, contrast, light, and minimalist storytelling—turning quiet moments into visual art.
-      </p>
-    </div>
-
-    <div class="drawer-block">
-      <h4 id="profilesTitle">Profiles &amp; Links</h4>
-      <div class="social-links">
-        <a class="social-link" href="https://www.instagram.com/rami_adel_photo/" target="_blank" rel="noopener">
-          <span>Instagram (@rami_adel_photo)</span>
-          <span>↗</span>
-        </a>
-        <a class="social-link" href="https://1x.com/ramiamer" target="_blank" rel="noopener">
-          <span>1x</span>
-          <span>↗</span>
-        </a>
-        <a class="social-link" href="https://35awards.com/mypage/upload/gallery/" target="_blank" rel="noopener">
-          <span>35 Awards</span>
-          <span>↗</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="drawer-block">
-      <h4>Awards</h4>
-      <div class="social-links">
-        <a class="social-link" href="https://1x.com/certificates" target="_blank" rel="noopener">
-          <span>1x Certificates</span>
-          <span>↗</span>
-        </a>
-        <a class="social-link" href="https://35awards.com/mypage/upload/gallery/" target="_blank" rel="noopener">
-          <span>35 Awards</span>
-          <span>↗</span>
-        </a>
-      </div>
-    </div>
-  </aside>
-
-  <!-- الهيرو: عرض Soft Opening 20% + فريم أبيض بـ 5 مراحل تلقائية كل 4 ثواني -->
-  <section class="hero" id="heroView">
-    <div class="container" style="padding-bottom: 0;">
-      <span class="badge">RAMI ADEL ART • FINE ART PRINTS</span>
-      <h1 id="heroHeading">مختارات <span>المعرض</span> المميزة</h1>
-      <div>
-        <div class="offer-banner" id="heroOfferBanner">
-          عرض الافتتاح التجريبي <span>Soft Opening</span> خصم <strong>20%</strong> على جميع اللوحات
-        </div>
-      </div>
-
-      <div class="frame-stage" id="frameStage">
-        <div class="slide-panel active" data-slide="0">
-          <div class="collage-4">
-            <div class="collage-cell"><img src="baron_palace.jpg" alt="Baron Palace" onerror="handleImgError(this, 'baron_palace.jpg')"></div>
-            <div class="collage-cell"><img src="felucca_drama.jpg" alt="Felucca Drama" onerror="handleImgError(this, 'felucca_drama.jpg')"></div>
-            <div class="collage-cell"><img src="islamic_dome.jpg" alt="Islamic Dome" onerror="handleImgError(this, 'islamic_dome.jpg')"></div>
-            <div class="collage-cell"><img src="citadel_bw.jpg" alt="Citadel Black & White" onerror="handleImgError(this, 'citadel_bw.jpg')"></div>
-          </div>
-        </div>
-
-        <div class="slide-panel" data-slide="1">
-          <img class="single-photo" src="baron_palace.jpg" alt="Baron Palace" onerror="handleImgError(this, 'baron_palace.jpg')">
-        </div>
-
-        <div class="slide-panel" data-slide="2">
-          <img class="single-photo" src="felucca_drama.jpg" alt="Felucca Drama" onerror="handleImgError(this, 'felucca_drama.jpg')">
-        </div>
-
-        <div class="slide-panel" data-slide="3">
-          <img class="single-photo" src="islamic_dome.jpg" alt="Islamic Dome" onerror="handleImgError(this, 'islamic_dome.jpg')">
-        </div>
-
-        <div class="slide-panel" data-slide="4">
-          <img class="single-photo" src="citadel_bw.jpg" alt="Citadel Black & White" onerror="handleImgError(this, 'citadel_bw.jpg')">
-        </div>
-      </div>
-
-      <div class="slide-dots" id="slideDots">
-        <button class="dot-btn active" onclick="goToSlide(0)" aria-label="1"></button>
-        <button class="dot-btn" onclick="goToSlide(1)" aria-label="2"></button>
-        <button class="dot-btn" onclick="goToSlide(2)" aria-label="3"></button>
-        <button class="dot-btn" onclick="goToSlide(3)" aria-label="4"></button>
-        <button class="dot-btn" onclick="goToSlide(4)" aria-label="5"></button>
-      </div>
-
-      <div class="tagline">
-        <div class="tagline-ar">"لقطات تحبس اللحظة.. وتحوّل جدرانك إلى قصة لا تُنسى."</div>
-        <div class="tagline-en">"Captured Moments. Timeless Walls. Own a Piece of the Story."</div>
-      </div>
-
-      <button class="enter-gallery-btn" id="enterGalleryBtn" onclick="showGallery()">دخول المعرض (18 صورة) ←</button>
-    </div>
-  </section>
-
-  <!-- صفحة المعرض (الـ 18 صورة مقسمة حسب الكاتيجوريز) -->
-  <section class="container gallery-view" id="galleryView">
-    <div class="section-head">
-      <h2 id="galleryHeading">معرض <span>اللوحات</span> (18 عمل فني)</h2>
-      <div class="head-actions">
-        <button class="btn-outline" id="backHomeBtn" onclick="showHero()">← الواجهة الرئيسية</button>
-        <button class="btn-red" id="openGeneralOrderBtn" style="width: auto;" onclick="openOrderModal(currentLang === 'ar' ? 'طلب / استفسار عام' : 'General Order / Inquiry')">نموذج الطلب</button>
-      </div>
-    </div>
-
-    <div class="offer-banner" id="galleryOfferBanner" style="display: block; max-width: 100%; margin-bottom: 0.75rem;">
-      Soft Opening Offer: <span>20% OFF</span> خصم 20% على جميع المقاسات لفترة الافتتاح التجريبي
-    </div>
-
-    <div class="price-range-strip" id="priceRangeStrip">
-      <span><strong>40×50 سم:</strong> 750 – 850 ج.م</span>
-      <span>•</span>
-      <span><strong>50×70 سم:</strong> 1,100 – 1,250 ج.م</span>
-      <span>•</span>
-      <span><strong>70×100 سم:</strong> 1,750 – 1,950 ج.م</span>
-    </div>
-
-    <div class="cat-tabs" id="categoryTabs">
-      <button class="cat-btn active" data-cat="all" id="tab-all">الكل (18)</button>
-      <button class="cat-btn" data-cat="architecture" id="tab-architecture">معماري وتراثي</button>
-      <button class="cat-btn" data-cat="landscape" id="tab-landscape">لاندسكيب</button>
-      <button class="cat-btn" data-cat="creative-landscape" id="tab-creative-landscape">لاندسكيب إبداعي</button>
-      <button class="cat-btn" data-cat="motion" id="tab-motion">موشن / تعريض طويل</button>
-      <button class="cat-btn" data-cat="minimalism" id="tab-minimalism">مينيماليزم</button>
-      <button class="cat-btn" data-cat="creative-edit" id="tab-creative-edit">إبداع وتعديل فني</button>
-      <button class="cat-btn" data-cat="nile" id="tab-nile">النيل والطبيعة</button>
-      <button class="cat-btn" data-cat="minimal" id="tab-minimal">لحظات ومينيمال</button>
-    </div>
-
-    <div class="grid-18" id="galleryGrid"></div>
-  </section>
-
-  <!-- نافذة معاينة التفاصيل والزووم -->
-  <div class="detail-backdrop" id="detailModal" onclick="detailBackdropClose(event)">
-    <div class="detail-box">
-      <button class="close-btn" onclick="closeDetailModal()">×</button>
-      <h3 id="detailTitle" style="font-size: 1.05rem; margin-bottom: 0.45rem;"></h3>
-
-      <div class="zoom-viewport">
-        <img id="detailImg" src="" alt="" onerror="handleImgError(this, this.dataset.origFile || '')">
-      </div>
-
-      <div class="zoom-controls">
-        <button type="button" class="zoom-btn" onclick="adjustZoom(-0.25)">Zoom -</button>
-        <button type="button" class="zoom-btn" onclick="resetZoom()">100%</button>
-        <button type="button" class="zoom-btn" onclick="adjustZoom(0.35)">Zoom +</button>
-      </div>
-
-      <div class="detail-meta" id="detailMeta"></div>
-
-      <button type="button" class="btn-red" id="detailOrderBtn" onclick="orderFromDetail()">اطلب هذه اللوحة وحدد المقاس</button>
-    </div>
-  </div>
-
-  <!-- نافذة الفورم المصغّرة مع تحديد السعر وخصم 20% -->
-  <div class="modal-backdrop" id="orderModal" onclick="backdropClose(event)">
-    <div class="modal-box">
-      <button class="close-btn" onclick="closeOrderModal()">×</button>
-      <h3 id="modalTitle" style="font-size: 1rem; margin-bottom: 0.15rem;">طلب سريع</h3>
-      <p id="selectedArtLabel" style="font-size: 0.76rem; color: #ef233c; margin-bottom: 0.65rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></p>
-
-      <form id="artworkOrderForm" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="3b84b2c9-b9b7-4997">
-        <input type="hidden" name="subject" value="طلب جديد من متجر رامي عادل (Soft Opening 20% OFF)">
-        <input type="hidden" name="from_name" value="Rami Adel Art Store">
-        <input type="hidden" id="artwork_title" name="artwork_title">
-        <input type="hidden" id="calculated_price" name="calculated_price">
-
-        <div class="field">
-          <input type="text" id="inputName" name="customer_name" required placeholder="الاسم">
-        </div>
-
-        <div class="field">
-          <input type="tel" id="inputPhone" name="customer_phone" required placeholder="رقم الموبايل / واتساب">
-        </div>
-
-        <div class="field" style="margin-bottom: 0.5rem;">
-          <select id="inputSize" name="size_option" onchange="updateSelectedPrice()">
-            <option value="40x50 cm Framed Print">40×50 سم — Framed</option>
-            <option value="50x70 cm Framed Print">50×70 سم — Framed</option>
-            <option value="70x100 cm Framed Print">70×100 سم — Framed</option>
-            <option value="Custom Size">مقاس آخر</option>
-          </select>
-        </div>
-
-        <div class="price-box">
-          <span id="priceLabel">السعر بعد خصم 20%:</span>
-          <div>
-            <span class="price-old" id="oldPriceDisplay">800 ج.م</span>
-            <strong id="priceDisplay">640 ج.م</strong>
-          </div>
-        </div>
-
-        <div class="modal-actions">
-          <button type="submit" class="btn-red" id="submitBtn" style="flex: 1.3; padding: 0.45rem 0.5rem; font-size: 0.78rem;">إرسال</button>
-          <button type="button" class="btn-wa" id="waBtn" onclick="sendOrderToWhatsApp()">واتساب</button>
-        </div>
-
-        <p id="formStatus" style="margin-top: 0.45rem; font-size: 0.76rem;"></p>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    let currentLang = "ar";
-    let activeCategory = "all";
-    let currentDetailArt = null;
-    let zoomLevel = 1;
-    const DISCOUNT_RATE = 0.20;
-
-    const sizePricing = {
-      "40x50 cm Framed Print": { price: 800, currAr: "ج.م", currEn: "EGP" },
-      "50x70 cm Framed Print": { price: 1150, currAr: "ج.م", currEn: "EGP" },
-      "70x100 cm Framed Print": { price: 1850, currAr: "ج.م", currEn: "EGP" },
-      "Custom Size": { price: 0, custom: true }
-    };
-
-    const i18n = {
-      ar: {
-        dir: "rtl",
-        langBtn: "EN",
-        drawerTitle: "عن المصوّر والمعرض",
-        profilesTitle: "الحسابات والمنصات",
-        heroHeading: 'مختارات <span>المعرض</span> المميزة',
-        heroOffer: 'عرض الافتتاح التجريبي <span>Soft Opening</span> خصم <strong>20%</strong> على جميع اللوحات',
-        galleryOffer: 'Soft Opening Offer: <span>20% OFF</span> خصم 20% على جميع المقاسات لفترة الافتتاح التجريبي',
-        enterGallery: "دخول المعرض (18 صورة) ←",
-        galleryHeading: 'معرض <span>اللوحات</span> (18 عمل فني)',
-        priceStrip: '<span><strong>40×50 سم:</strong> 750 – 850 ج.م (خصم 20% للافتتاح)</span><span>•</span><span><strong>50×70 سم:</strong> 1,100 – 1,250 ج.م</span><span>•</span><span><strong>70×100 سم:</strong> 1,750 – 1,950 ج.م</span>',
-        backHome: "← الواجهة الرئيسية",
-        orderFormBtn: "نموذج الطلب",
-        detailsBtn: "تفاصيل وزووم",
-        orderBtn: "اطلب",
-        detailOrderBtn: "اطلب هذه اللوحة وحدد المقاس",
-        modalTitle: "طلب سريع",
-        artPrefix: "اللوحة: ",
-        priceLabel: "السعر بعد خصم 20%:",
-        customQuote: "يُحدد حسب المقاس (-20%)",
-        namePlaceholder: "الاسم",
-        phonePlaceholder: "رقم الموبايل / واتساب",
-        customSize: "مقاس آخر",
-        submit: "إرسال",
-        wa: "واتساب",
-        sending: "جاري الإرسال...",
-        sentOk: "تم إرسال الطلب بنجاح!",
-        sentFail: "تعذر الإرسال، جرّب واتساب.",
-        netErr: "خطأ في الاتصال، جرّب واتساب.",
-        metaCat: "التصنيف: ",
-        metaOffer: "العرض الحالي: خصم 20% بمناسبة Soft Opening",
-        metaRange: "نطاق الأسعار الأساسي: ",
-        metaPrint: "الخامة: طباعة Fine Art بإطار أنيق (جاهزة للتعليق)",
-        cats: {
-          all: "الكل (18)",
-          architecture: "معماري وتراثي",
-          landscape: "لاندسكيب",
-          "creative-landscape": "لاندسكيب إبداعي",
-          motion: "موشن / تعريض طويل",
-          minimalism: "مينيماليزم",
-          "creative-edit": "إبداع وتعديل فني",
-          nile: "النيل والطبيعة",
-          minimal: "لحظات ومينيمال"
-        }
-      },
-      en: {
-        dir: "ltr",
-        langBtn: "عربي",
-        drawerTitle: "About Photographer & Gallery",
-        profilesTitle: "Profiles & Links",
-        heroHeading: 'Featured <span>Gallery</span> Selection',
-        heroOffer: '<span>Soft Opening</span> Special Offer: <strong>20% OFF</strong> all framed prints',
-        galleryOffer: 'Soft Opening Offer: <span>20% OFF</span> across all sizes for our soft launch',
-        enterGallery: "Enter Gallery (18 Works) →",
-        galleryHeading: 'Art <span>Gallery</span> (18 Works)',
-        priceStrip: '<span><strong>40×50 cm:</strong> 750 – 850 EGP (20% Off)</span><span>•</span><span><strong>50×70 cm:</strong> 1,100 – 1,250 EGP</span><span>•</span><span><strong>70×100 cm:</strong> 1,750 – 1,950 EGP</span>',
-        backHome: "← Home Hero",
-        orderFormBtn: "Order Form",
-        detailsBtn: "Details & Zoom",
-        orderBtn: "Order",
-        detailOrderBtn: "Order This Print & Select Size",
-        modalTitle: "Quick Order",
-        artPrefix: "Artwork: ",
-        priceLabel: "Price (20% OFF):",
-        customQuote: "Quoted per size (-20%)",
-        namePlaceholder: "Your Name",
-        phonePlaceholder: "Phone / WhatsApp",
-        customSize: "Custom Size",
-        submit: "Send",
-        wa: "WhatsApp",
-        sending: "Sending...",
-        sentOk: "Order sent successfully!",
-        sentFail: "Could not send, try WhatsApp.",
-        netErr: "Connection error, try WhatsApp.",
-        metaCat: "Category: ",
-        metaOffer: "Active Offer: 20% Soft Opening Discount",
-        metaRange: "Base Price Range: ",
-        metaPrint: "Format: Fine Art Framed Print (Ready to hang)",
-        cats: {
-          all: "All (18)",
-          architecture: "Architecture & Heritage",
-          landscape: "Landscape",
-          "creative-landscape": "Creative Landscape",
-          motion: "Motion Long Exposure",
-          minimalism: "Minimalism",
-          "creative-edit": "Creative Edit",
-          nile: "Nile & Nature",
-          minimal: "Minimal & Moments"
-        }
-      }
-    };
-
-    const artworks = [
-      { file: "baron_palace.jpg", ar: "قصر البارون", en: "Baron Palace", cat: "architecture" },
-      { file: "alex_library.jpg", ar: "مكتبة الإسكندرية", en: "Alexandria Library", cat: "architecture" },
-      { file: "cairo_tower.jpg", ar: "برج القاهرة", en: "Cairo Tower", cat: "architecture" },
-      { file: "citadel_bw.jpg", ar: "القلعة — أبيض وأسود", en: "Citadel — Black & White", cat: "architecture" },
-      { file: "citadel_color.jpg", ar: "القلعة — ألوان", en: "Citadel — Color", cat: "architecture" },
-      { file: "islamic_dome.jpg", ar: "قبة معمارية", en: "Islamic Dome", cat: "architecture" },
-
-      { file: "madinah_dusk.jpg", ar: "المدينة المنورة — غسق", en: "Madinah Dusk", cat: "landscape" },
-      { file: "makkah_tawaf.jpg", ar: "مكة المكرمة", en: "Makkah Tawaf", cat: "motion" },
-      { file: "mosque_scaffolding.jpg", ar: "مسجد وتفاصيل", en: "Mosque Scaffolding", cat: "minimalism" },
-      { file: "tower_crane.jpg", ar: "رافعة أفق", en: "Tower Crane", cat: "creative-edit" },
-      { file: "felucca_drama.jpg", ar: "فلوكة النيل", en: "Felucca Drama", cat: "creative-landscape" },
-      { file: "felucca_sunset.jpg", ar: "فلوكة عند الغروب", en: "Felucca Sunset", cat: "landscape" },
-      { file: "nile_palms.jpg", ar: "النيل والنخيل", en: "Nile & Palms", cat: "landscape" },
-      { file: "boat_house_bw.jpg", ar: "مركب ومنزل — أبيض وأسود", en: "Boat House B&W", cat: "landscape" },
-      { file: "flying_pigeons.jpg", ar: "حمام طائر", en: "Flying Pigeons", cat: "minimalism" },
-
-      { file: "soaring_bird.jpg", ar: "طائر محلق", en: "Soaring Bird", cat: "nile" },
-      { file: "blue_smoke.jpg", ar: "دخان أزرق", en: "Blue Smoke", cat: "minimal" },
-      { file: "urban_sunset.jpg", ar: "غروب حضري", en: "Urban Sunset", cat: "minimal" }
-    ];
-
-    function toggleLanguage() {
-      currentLang = currentLang === "ar" ? "en" : "ar";
-      applyLanguage();
-    }
-
-    function applyLanguage() {
-      const t = i18n[currentLang];
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = t.dir;
-
-      document.getElementById("langToggle").textContent = t.langBtn;
-      document.getElementById("drawerTitle").textContent = t.drawerTitle;
-      document.getElementById("profilesTitle").textContent = t.profilesTitle;
-      document.getElementById("heroHeading").innerHTML = t.heroHeading;
-      document.getElementById("heroOfferBanner").innerHTML = t.heroOffer;
-      document.getElementById("galleryOfferBanner").innerHTML = t.galleryOffer;
-      document.getElementById("enterGalleryBtn").textContent = t.enterGallery;
-      document.getElementById("galleryHeading").innerHTML = t.galleryHeading;
-      document.getElementById("priceRangeStrip").innerHTML = t.priceStrip;
-      document.getElementById("backHomeBtn").textContent = t.backHome;
-      document.getElementById("openGeneralOrderBtn").textContent = t.orderFormBtn;
-      document.getElementById("detailOrderBtn").textContent = t.detailOrderBtn;
-      document.getElementById("modalTitle").textContent = t.modalTitle;
-      document.getElementById("priceLabel").textContent = t.priceLabel;
-      document.getElementById("inputName").placeholder = t.namePlaceholder;
-      document.getElementById("inputPhone").placeholder = t.phonePlaceholder;
-      document.getElementById("inputSize").options[3].textContent = t.customSize;
-      document.getElementById("submitBtn").textContent = t.submit;
-      document.getElementById("waBtn").textContent = t.wa;
-
-      Object.keys(t.cats).forEach((key) => {
-        const el = document.getElementById("tab-" + key);
-        if (el) el.textContent = t.cats[key];
-      });
-
-      if (artworkInput.value) {
-        selectedArtLabel.textContent = t.artPrefix + artworkInput.value;
-      }
-
-      updateSelectedPrice();
-      renderGallery(activeCategory);
-      if (currentDetailArt && document.getElementById("detailModal").classList.contains("active")) {
-        openDetailModal(currentDetailArt);
-      }
-    }
-
-    const slides = document.querySelectorAll(".slide-panel");
-    const dots = document.querySelectorAll(".dot-btn");
-    let currentSlide = 0;
-
-    function goToSlide(index) {
-      currentSlide = (index + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
-      dots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
-    }
-
-    const heroView = document.getElementById("heroView");
-    const galleryView = document.getElementById("galleryView");
-
-    setInterval(() => {
-      if (heroView.style.display !== "none") {
-        goToSlide(currentSlide + 1);
-      }
-    }, 4000);
-
-    function showGallery() {
-      heroView.style.display = "none";
-      galleryView.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function showHero() {
-      galleryView.classList.remove("active");
-      heroView.style.display = "flex";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    const drawer = document.getElementById("sideDrawer");
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
-
-    function openDrawer() {
-      drawer.classList.add("active");
-      drawerBackdrop.classList.add("active");
-    }
-
-    function closeDrawer() {
-      drawer.classList.remove("active");
-      drawerBackdrop.classList.remove("active");
-    }
-
-    function handleImgError(img, baseName) {
-      if (!baseName) return;
-      const stem = baseName.replace(/\.[^.]+$/, "");
-      const fallbacks = [
-        `${stem}.JPG`,
-        `${stem}.jpeg`,
-        `images/${stem}.jpg`,
-        `images/${stem}.JPG`
-      ];
-      const step = Number(img.dataset.fbStep || 0);
-      if (step < fallbacks.length) {
-        img.dataset.fbStep = String(step + 1);
-        img.src = fallbacks[step];
-      }
-    }
-
-    const galleryGrid = document.getElementById("galleryGrid");
-
-    function renderGallery(filterCat = "all") {
-      activeCategory = filterCat;
-      const t = i18n[currentLang];
-      galleryGrid.innerHTML = "";
-      const list = filterCat === "all" ? artworks : artworks.filter(a => a.cat === filterCat);
-      list.forEach((art, idx) => {
-        const title = art[currentLang] || art.ar;
-        const catText = t.cats[art.cat] || "";
-        const rangeText = currentLang === "ar" ? "750 – 1,950 ج.م (-20%)" : "750 – 1,950 EGP (-20%)";
-        const card = document.createElement("div");
-        card.className = "mini-card";
-        card.innerHTML = `
-          <img src="${art.file}" alt="${title}" onclick="openDetailByIndex(${idx}, '${filterCat}')" onerror="handleImgError(this, '${art.file}')">
-          <div class="mini-body">
-            <div class="mini-cat">${catText}</div>
-            <div class="mini-title" onclick="openDetailByIndex(${idx}, '${filterCat}')">${title}</div>
-            <div class="mini-range">${rangeText}</div>
-            <div style="display:flex; gap:0.35rem;">
-              <button class="btn-outline" style="flex:1; padding:0.42rem 0.35rem; font-size:0.75rem;" onclick="openDetailByIndex(${idx}, '${filterCat}')">${t.detailsBtn}</button>
-              <button class="btn-red" style="flex:1; padding:0.42rem 0.35rem; font-size:0.75rem;" onclick="openOrderModal('${title.replace(/'/g, "\\'")}')">${t.orderBtn}</button>
-            </div>
-          </div>
-        `;
-        galleryGrid.appendChild(card);
-      });
-    }
-
-    function openDetailByIndex(idx, filterCat) {
-      const list = filterCat === "all" ? artworks : artworks.filter(a => a.cat === filterCat);
-      if (list[idx]) openDetailModal(list[idx]);
-    }
-
-    const detailModal = document.getElementById("detailModal");
-    const detailImg = document.getElementById("detailImg");
-
-    function openDetailModal(art) {
-      currentDetailArt = art;
-      const t = i18n[currentLang];
-      const title = art[currentLang] || art.ar;
-      document.getElementById("detailTitle").textContent = title;
-      detailImg.dataset.origFile = art.file;
-      detailImg.dataset.fbStep = "0";
-      detailImg.src = art.file;
-      detailImg.alt = title;
-      resetZoom();
-
-      const rangeSummary = currentLang === "ar"
-        ? "40×50 سم (750–850 ج.م) | 50×70 سم (1,100–1,250 ج.م) | 70×100 سم (1,750–1,950 ج.م)"
-        : "40×50 cm (750–850 EGP) | 50×70 cm (1,100–1,250 EGP) | 70×100 cm (1,750–1,950 EGP)";
-
-      document.getElementById("detailMeta").innerHTML = `
-        <div><strong>${t.metaCat}</strong>${t.cats[art.cat] || ""}</div>
-        <div><strong style="color:#ef233c;">${t.metaOffer}</strong></div>
-        <div><strong>${t.metaRange}</strong>${rangeSummary}</div>
-        <div>${t.metaPrint}</div>
-      `;
-      detailModal.classList.add("active");
-    }
-
-    function closeDetailModal() {
-      detailModal.classList.remove("active");
-      resetZoom();
-    }
-
-    function detailBackdropClose(e) {
-      if (e.target === detailModal) closeDetailModal();
-    }
-
-    function adjustZoom(delta) {
-      zoomLevel = Math.min(2.6, Math.max(1, Number((zoomLevel + delta).toFixed(2))));
-      detailImg.style.transform = `scale(${zoomLevel})`;
-    }
-
-    function resetZoom() {
-      zoomLevel = 1;
-      detailImg.style.transform = "scale(1)";
-    }
-
-    function orderFromDetail() {
-      if (!currentDetailArt) return;
-      const title = currentDetailArt[currentLang] || currentDetailArt.ar;
-      closeDetailModal();
-      openOrderModal(title);
-    }
-
-    document.querySelectorAll(".cat-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderGallery(btn.dataset.cat);
-      });
-    });
-
-    renderGallery("all");
-
-    const modal = document.getElementById("orderModal");
-    const artworkInput = document.getElementById("artwork_title");
-    const selectedArtLabel = document.getElementById("selectedArtLabel");
-    const sizeSelect = document.getElementById("inputSize");
-    const oldPriceDisplay = document.getElementById("oldPriceDisplay");
-    const priceDisplay = document.getElementById("priceDisplay");
-    const calculatedPriceInput = document.getElementById("calculated_price");
-
-    function updateSelectedPrice() {
-      const info = sizePricing[sizeSelect.value] || sizePricing["40x50 cm Framed Print"];
-      const t = i18n[currentLang];
-      if (info.custom) {
-        oldPriceDisplay.textContent = "";
-        priceDisplay.textContent = t.customQuote;
-        calculatedPriceInput.value = t.customQuote;
-        return;
-      }
-      const discounted = Math.round(info.price * (1 - DISCOUNT_RATE));
-      const curr = currentLang === "ar" ? info.currAr : info.currEn;
-      oldPriceDisplay.textContent = `${info.price} ${curr}`;
-      const finalText = `${discounted} ${curr} (-20% Soft Opening)`;
-      priceDisplay.textContent = `${discounted} ${curr}`;
-      calculatedPriceInput.value = finalText;
-    }
-
-    updateSelectedPrice();
-
-    function openOrderModal(title) {
-      artworkInput.value = title;
-      selectedArtLabel.textContent = i18n[currentLang].artPrefix + title;
-      updateSelectedPrice();
-      modal.classList.add("active");
-    }
-
-    function closeOrderModal() {
-      modal.classList.remove("active");
-    }
-
-    function backdropClose(e) {
-      if (e.target === modal) closeOrderModal();
-    }
-
-    const orderForm = document.getElementById("artworkOrderForm");
-    const statusText = document.getElementById("formStatus");
-
-    orderForm.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      updateSelectedPrice();
-      const t = i18n[currentLang];
-      statusText.style.color = "#f4f4f5";
-      statusText.textContent = t.sending;
-      try {
-        const res = await fetch(orderForm.action, { method: "POST", body: new FormData(orderForm) });
-        const data = await res.json();
-        if (data.success) {
-          statusText.style.color = "#4ade80";
-          statusText.textContent = t.sentOk;
-          orderForm.reset();
-          updateSelectedPrice();
-        } else {
-          statusText.style.color = "#f87171";
-          statusText.textContent = t.sentFail;
-        }
-      } catch {
-        statusText.style.color = "#f87171";
-        statusText.textContent = t.netErr;
-      }
-    });
-
-    function sendOrderToWhatsApp() {
-      updateSelectedPrice();
-      const d = new FormData(orderForm);
-      const msg = `طلب جديد (Soft Opening 20% OFF):\nالاسم: ${d.get("customer_name") || "-"}\nالموبايل: ${d.get("customer_phone") || "-"}\nاللوحة: ${d.get("artwork_title") || "-"}\nالمقاس: ${d.get("size_option") || "-"}\nالسعر بعد الخصم: ${d.get("calculated_price") || "-"}`;
-      window.open(`https://wa.me/201066448572?text=${encodeURIComponent(msg)}`, "_blank");
     }
   </script>
 </body>
